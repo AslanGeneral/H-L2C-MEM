@@ -1,0 +1,144 @@
+{
+  "wikitext2_results": [
+    {
+      "variant": "Stock_FullKV_12K_Ref_R1",
+      "tokens_evaluated": 12288,
+      "t_keep": 131072,
+      "kv_bits": 16,
+      "page_size": 512,
+      "deltanet_state_dtype": "fp32",
+      "ppl": 9.2398,
+      "post_evict_ppl": 9.2398,
+      "kv_gpu_mib": 144.0,
+      "total_state_mib": 163.688,
+      "evicted_tokens": 0,
+      "checkpoint_12k": {
+        "tokens": 12288,
+        "ppl": 9.2398,
+        "post_evict_ppl": null
+      },
+      "fp16_clamp_events": 0,
+      "nonfinite_events": 0
+    },
+    {
+      "variant": "Stock_Sliding8K_FullWT2_R1",
+      "tokens_evaluated": 12288,
+      "t_keep": 8192,
+      "kv_bits": 16,
+      "page_size": 512,
+      "deltanet_state_dtype": "fp32",
+      "ppl": 9.2438,
+      "post_evict_ppl": 6.8486,
+      "kv_gpu_mib": 96.0,
+      "total_state_mib": 115.688,
+      "evicted_tokens": 4096,
+      "checkpoint_12k": {
+        "tokens": 12288,
+        "ppl": 9.2438,
+        "post_evict_ppl": 6.8486
+      },
+      "fp16_clamp_events": 0,
+      "nonfinite_events": 0
+    },
+    {
+      "variant": "StreamingLLM_Evict1K_FP16_R1",
+      "tokens_evaluated": 12288,
+      "t_keep": 1024,
+      "kv_bits": 16,
+      "page_size": 512,
+      "deltanet_state_dtype": "fp32",
+      "ppl": 9.908,
+      "post_evict_ppl": 10.2974,
+      "kv_gpu_mib": 12.0,
+      "total_state_mib": 31.688,
+      "evicted_tokens": 11264,
+      "checkpoint_12k": {
+        "tokens": 12288,
+        "ppl": 9.908,
+        "post_evict_ppl": 10.2974
+      },
+      "fp16_clamp_events": 0,
+      "nonfinite_events": 0
+    },
+    {
+      "variant": "HL2C_v22_Smooth64_FP16_R2",
+      "tokens_evaluated": 12288,
+      "t_keep": 1024,
+      "kv_bits": 16,
+      "page_size": 64,
+      "deltanet_state_dtype": "fp32",
+      "ppl": 8.9444,
+      "post_evict_ppl": 9.3347,
+      "kv_gpu_mib": 12.0,
+      "total_state_mib": 31.688,
+      "evicted_tokens": 11264,
+      "checkpoint_12k": {
+        "tokens": 12288,
+        "ppl": 8.9444,
+        "post_evict_ppl": 9.3347
+      },
+      "fp16_clamp_events": 0,
+      "nonfinite_events": 0
+    },
+    {
+      "variant": "HL2C_v22_FastKIVI_INT8_FP32DN_R2",
+      "tokens_evaluated": 12288,
+      "t_keep": 1024,
+      "kv_bits": 8,
+      "page_size": 64,
+      "deltanet_state_dtype": "fp32",
+      "ppl": 8.9408,
+      "post_evict_ppl": 9.3319,
+      "kv_gpu_mib": 7.315,
+      "total_state_mib": 27.003,
+      "evicted_tokens": 11264,
+      "checkpoint_12k": {
+        "tokens": 12288,
+        "ppl": 8.9408,
+        "post_evict_ppl": 9.3319
+      },
+      "fp16_clamp_events": 0,
+      "nonfinite_events": 0
+    },
+    {
+      "variant": "HL2C_v22_FastKIVI_INT8_BF16DN_R2",
+      "tokens_evaluated": 12288,
+      "t_keep": 1024,
+      "kv_bits": 8,
+      "page_size": 64,
+      "deltanet_state_dtype": "bf16",
+      "ppl": 8.943,
+      "post_evict_ppl": 9.3331,
+      "kv_gpu_mib": 7.315,
+      "total_state_mib": 18.003,
+      "evicted_tokens": 11264,
+      "checkpoint_12k": {
+        "tokens": 12288,
+        "ppl": 8.943,
+        "post_evict_ppl": 9.3331
+      },
+      "fp16_clamp_events": 0,
+      "nonfinite_events": 0
+    },
+    {
+      "variant": "HL2C_v22_FastKIVI_INT4_FP32DN_R2",
+      "tokens_evaluated": 12288,
+      "t_keep": 1024,
+      "kv_bits": 4,
+      "page_size": 64,
+      "deltanet_state_dtype": "fp32",
+      "ppl": 9.0012,
+      "post_evict_ppl": 9.3909,
+      "kv_gpu_mib": 4.878,
+      "total_state_mib": 24.565,
+      "evicted_tokens": 11264,
+      "checkpoint_12k": {
+        "tokens": 12288,
+        "ppl": 9.0012,
+        "post_evict_ppl": 9.3909
+      },
+      "fp16_clamp_events": 0,
+      "nonfinite_events": 0
+    }
+  ]
+}
