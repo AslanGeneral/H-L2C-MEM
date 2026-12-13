@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hl2c-adapter"
+version = "2.0.4"
+description = "H-L2C-Adapter v2.0.4: O(1)-KV/State SubDAG-Loop Global Adapter over frozen Qwen/Qwen3.5-2B"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "torch>=2.3",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "transformers==5.23.0",
+    "safetensors>=0.4.5",
+    "huggingface-hub>=0.25",
+    "datasets>=2.20",
+    "accelerate>=1.0",
+    "tqdm>=4.66",
+]
+tpu = [
+    "jax[tpu]>=0.11.2,<0.12",
+    "flax>=0.10",
+    "optax>=0.2.3",
+    "safetensors>=0.4.5",
+    "huggingface-hub>=0.25",
+    "deltanet-tpu>=0.2.0",
+    "tqdm>=4.66",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["hl2c_adapter*"]

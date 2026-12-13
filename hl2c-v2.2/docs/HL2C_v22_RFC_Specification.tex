@@ -1,0 +1,564 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.8in,top=0.9in,bottom=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{rfcNavy}{HTML}{14365D}
+\definecolor{rfcSlate}{HTML}{2C5282}
+\definecolor{rfcTint}{HTML}{F0F4F8}
+\definecolor{rfcAmber}{HTML}{975A16}
+\definecolor{rfcAmberBg}{HTML}{FEFCBF}
+\definecolor{rfcBorder}{HTML}{CBD5E0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=rfcNavy,
+  citecolor=rfcSlate,
+  urlcolor=rfcSlate,
+  pdftitle={H-L2C v2.2 (H-L2C-Mem): Architectural RFC Specification, Complete Experimental Chronicle, and IEEE CAL Guide},
+  pdfauthor={H-L2C Architecture Project}
+}
+
+\titleformat{\section}
+  {\large\bfseries\sffamily\color{rfcNavy}}
+  {\thesection.}{0.5em}{}[\vspace{-0.3em}\color{rfcBorder}\rule{\linewidth}{0.7pt}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\sffamily\color{rfcSlate}}
+  {\thesubsection}{0.5em}{}
+\renewcommand{\thesection}{\ifnum\value{section}<10 0\fi\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{gray}H-L2C v2.2 (H-L2C-Mem) $\cdot$ Architectural RFC \& Session Monograph}
+\fancyhead[R]{\footnotesize\sffamily\color{gray}Hybrid 3:1 DeltaNet / Full-Attn Memory Hierarchy}
+\fancyfoot[L]{\footnotesize\sffamily\color{gray}Scope: Qwen/Qwen3.5-2B ($1.88$B Frozen + $12.54$M Adapter) $\cdot$ Zero-Retraining v2.2 Upgrade}
+\fancyfoot[R]{\footnotesize\sffamily\color{gray}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newtcolorbox{rfcbox}[1]{
+  colback=rfcTint,
+  colframe=rfcNavy,
+  boxrule=0.7pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\sffamily\small\color{white},
+  title=#1
+}
+
+\newtcolorbox{warnbox}[1]{
+  colback=rfcAmberBg!45,
+  colframe=rfcAmber,
+  boxrule=0.7pt,
+  arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\sffamily\small\color{white},
+  title=#1
+}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\begin{document}
+
+% =========================================================================
+% RFC TITLE BANNER
+% =========================================================================
+\begin{flushleft}
+{\footnotesize\sffamily\bfseries\color{rfcSlate} ARCHITECTURAL MONOGRAPH \& TECHNICAL RFC $\cdot$ VERSION 2.2 (H-L2C-Mem) $\cdot$ REPRODUCIBLE SESSION RECORD}\\[4pt]
+{\LARGE\bfseries\sffamily\color{rfcNavy} H-L2C v2.2 (\texttt{H-L2C-Mem}): Tiered $O(1)$ HBM KV-Cache and Hierarchical Sub-DAG Rematerialization for 3:1 Hybrid LLMs}\\[6pt]
+{\normalsize\sffamily\color{black!75} Complete System Ontology, Mathematical Formulations, Core Algorithms, Attribution Lineage, End-to-End Hardware Verification Chronicle (v2.0.4 $\rightarrow$ v2.1 $\rightarrow$ v2.2), Open Ablations, and IEEE CAL Submission Blueprint}\\[6pt]
+{\footnotesize\sffamily\color{gray} Reference Backbone: \texttt{Qwen/Qwen3.5-2B} ($24$ Layers: $18$ Gated DeltaNet + $6$ Full-Attention; $d_{\text{model}}=2048$, $d_{\text{dag}}=768$, $H_q=8, H_{kv}=2, d_h=256$) $\cdot$ Adapter: $12,535,077$ Trainable Params ($25.11$\,MB FP16) $\cdot$ Package: \texttt{hl2c-v2.2-complete-release.zip}}
+\end{flushleft}
+\vspace{2pt}
+\hrule height 1.2pt
+\vspace{6pt}
+
+\begin{rfcbox}{Architectural Abstract \& End-to-End Scope (v2.0.4 $\rightarrow$ v2.1 $\rightarrow$ v2.2)}
+This technical RFC consolidates the complete architectural specification, formal proofs, algorithms, forensic bug audits, and real-hardware experimental record of the \textbf{H-L2C} (\textit{Hierarchical Looped Long-Context}) system built strictly on top of the frozen \texttt{Qwen/Qwen3.5-2B} hybrid linear/full-attention backbone ($1.88$B frozen text parameters + $12.54$M trained adapter). Across three evolutionary iterations executed and audited in this session---(i) \textbf{v2.0.4} two-stage looped adapter training and production serving, (ii) \textbf{v2.1} zero-retraining pivot from lossy $768$-dim residual vector injection to lossless $O(1)$ Sub-DAG page routing, and (iii) \textbf{v2.2 (\texttt{H-L2C-Mem})} forensic bug remediation, asymmetric KIVI INT8/INT4 HBM compression, smooth page eviction, Center-Radius Bounding-Box GEMV parent indexing, Ghost-Free Early-Exit Layer~\#19 routing, and Pre-RoPE paged KV evaluation---the system establishes two primary empirical results on NVIDIA L4 ($24$\,GB VRAM):
+\begin{itemize}
+  \item \textbf{Multi-Batch HBM Bandwidth Breakthrough:} At $16$K context and $B=32$ concurrent sessions, \texttt{H-L2C v2.2 (O(1) 1K + KIVI INT8)} cuts 6-layer Full-Attention GPU KV by \textbf{$27.1\times$} ($6{,}149.2 \rightarrow 226.9$\,MiB) and elevates aggregate decode throughput by \textbf{$3.76\times$} ($R=2$: $357.9$\,tok/s) to \textbf{$4.59\times$} ($R=1$: $437.6$\,tok/s) over HBM-saturated Stock Full-KV ($95.3$\,tok/s), with zero WikiText-2 perplexity drift under KIVI INT8 ($8.9413$ vs.\ $8.9456$ BF16).
+  \item \textbf{Hybrid 3:1 Architectural Insight:} On held-out MuSiQue Dev ($T_{\text{keep}}=1024$), aligned $12{,}065$-chunk Ext-3K Sub-DAG routing with Center-Radius BBox parents raises EM/F1 from $13.33\%/12.36\%$ to \textbf{$21.67\%/28.06\%$} ($88.33\%$ Any-Support) at $1.77\times$ lower latency ($262.2$\,ms), while DocMem Pure 2-Hop reaches \textbf{$28.33\%$ EM / $34.83\%$ F1} ($81.1\%$ of $O(N)$ Full-KV F1). Direct zero-reprefill Pre-RoPE KV paging recovers $16.67\%$ EM / $24.06\%$ F1 (from $0.00\%/6.59\%$), leaving a $+11.66$\,pp EM / $+10.77$\,pp F1 gap consistent with pure KV swapping leaving the $18$ recurrent Gated DeltaNet layers ($75\%$ of the model) unrefreshed.
+\end{itemize}
+All pending ablations (KIVI reasoning checks on GSM8K/MATH-500, matched same-pages causal Hybrid 3:1 isolation, fused Triton KIVI kernel) and a grounded 4-page \textbf{IEEE Computer Architecture Letters (CAL)} submission guide are documented explicitly in Sections~08--09.
+\end{rfcbox}
+
+\vspace{4pt}
+\tableofcontents
+\vspace{6pt}
+
+% =========================================================================
+% SECTION 01
+% =========================================================================
+\section{Executive Scope \& Architectural Evolution (v2.0.4 $\rightarrow$ v2.1 $\rightarrow$ v2.2)}
+
+Long-context serving of modern $3{:}1$ hybrid linear/full-attention language models such as \texttt{Qwen/Qwen3.5-2B}~\cite{qwen2026qwen35} (interleaving $18$ Gated DeltaNet recurrent layers~\cite{yang2025gateddeltanet} with $6$ softmax full-attention layers) introduces a fundamentally asymmetric memory hierarchy. Although replacing $75\%$ of attention layers with fixed-size recurrent states reduces per-token KV growth by $4\times$ relative to a pure Transformer, two hard systems walls remain on commodity $24$\,GB accelerators (NVIDIA L4):
+\begin{enumerate}
+  \item \textbf{Multi-Batch HBM Saturation:} At $16$K context and batch size $B=32$, $6$-layer BF16 Full-KV still consumes $6{,}149.2$\,MiB ($15{,}488.4$\,MiB peak VRAM) and throttles Stock \texttt{Qwen3.5-2B} decode to $95.3$\,tok/s.
+  \item \textbf{Eviction Collapse vs.\ Asymmetric Hybrid Recovery:} Physically capping Full-Attention KV to $O(1)$ ($T_{\text{keep}}=1024$) collapses multi-hop factual QA (MuSiQue Dev EM drops from $41.67\%$ to $0.00\%$ and answer perplexity inflates $40.4\times$ from $2.70$ to $109.08$). Simply swapping evicted KV pages back into the $6$ Full-Attention layers leaves the $18$ recurrent Gated DeltaNet states ($75\%$ of the network) untouched.
+\end{enumerate}
+
+Table~\ref{tab:evolution} summarizes the strict, evidence-driven progression across all three versions developed and audited in this session. Every upgrade from v2.0.4 to v2.2 preserves the \textbf{exact same frozen backbone and trained \texttt{stage\_b\_v3} adapter checkpoint} ($12.54$M parameters; $25.11$\,MB FP16) with zero additional training spend.
+
+\begin{table}[ht]
+\centering
+\caption{Evolution of the H-L2C Architecture Across v2.0.4, v2.1, and v2.2 (\texttt{H-L2C-Mem}).}
+\label{tab:evolution}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{1.2cm}p{4.4cm}p{4.9cm}p{5.2cm}@{}}
+\toprule
+\textbf{Version} & \textbf{Core Memory Mechanism} & \textbf{Root Bottleneck Discovered} & \textbf{Key Empirical Milestone} \\
+\midrule
+\textbf{v2.0.4} & Looped Core ($R=2$) + $768$-dim residual vector injection via \texttt{CrossAttn\_DAG} & Lossy $768$-dim bottleneck cannot reconstruct exact entities; WT2 drift ($9.14 \rightarrow 9.47$) & MATH-500 $+20.0$\,pp ($57.5\%$), GSM8K $68.33\%$, $0.0$ $R=1$ kill-switch, $25.11$\,MB FP16 API \\
+\midrule
+\textbf{v2.1} & Zero-retraining lossless $O(1)$ Sub-DAG page router (\texttt{subdag\_buffer=None} readout) & Forensic audit exposed 4 bugs: Hopper cuDNN cliff, $11{,}769$ misaligned Ext-3K GIDs, $9.5\%$ Hop-2 Q truncation, $w=512$ cliff & MuSiQue DocMem EM $0.00\% \rightarrow 33.33\%$ Pure 1-Hop ($80\%$ of Full-KV); WT2 zero drift ($9.1861$) \\
+\midrule
+\textbf{v2.2} & Contiguous KIVI INT8/INT4 + \texttt{page\_size=64} + Center-Radius BBox GEMV + Early-Exit \#19 + Aligned Ext-3K + PLSS + Pre-RoPE test & Single-batch Python KIVI loop (fixed in \texttt{kv\_cache\_v22\_fast.py}); causal Hybrid 3:1 \& KIVI GSM8K ablations queued for Kaggle T4 & $B=32, 16$K throughput \textbf{$3.76\times$--$4.59\times$} ($27.1\times$ smaller KV); WT2 INT8 $8.9413$; Ext-3K F1 $2.27\times$ ($28.06\%$), $1.77\times$ faster \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =========================================================================
+% SECTION 02
+% =========================================================================
+\section{System Ontology, 4-Stage Execution Pipeline \& 3-Tier Memory Hierarchy}
+
+\subsection{Architectural Ontology \& Parameter Budget}
+The reference target is \texttt{Qwen/Qwen3.5-2B}~\cite{qwen2026qwen35} with vision (\texttt{visual.*}, $331.42$M) and multi-token prediction (\texttt{mtp.*}, $60.83$M) weights stripped, leaving $1{,}881{,}825{,}088$ frozen text parameters across $L=24$ layers ($d_{\text{model}}=2048$, $d_{\text{ff}}=6144$, $V=248{,}320$). Layers follow a $3{:}1$ repeating cadence: $18$ Gated DeltaNet layers~\cite{yang2025gateddeltanet} ($H_k=16, H_v=16, d_k=d_v=128$, causal depthwise \texttt{conv1d} width $4$) and $6$ Full-Attention layers at indices $\{3, 7, 11, 15, 19, 23\}$ employing Grouped-Query Attention~\cite{ainslie2023gqa} ($H_q=8, H_{kv}=2, d_h=256$), $25\%$ partial Rotary Position Embeddings~\cite{su2024roformer}, and output gating, accelerated on \texttt{sm\_80+} via FlashAttention-2~\cite{dao2024flashattention2} or memory-efficient SDPA on Turing \texttt{sm\_75}.
+
+The H-L2C adapter attaches $12{,}535{,}077$ trainable parameters ($0.67\%$ of trunk; $25.109$\,MB in FP16) optimized with decoupled weight decay via AdamW~\cite{loshchilov2019adamw} strictly inside the Core routing and compression boundary:
+\begin{itemize}
+  \item \textbf{Stage 0 — Frozen Prelude (Layers $0..11$, unlooped):} $9$ Gated DeltaNet + $3$ Full-Attention layers. Produces anchor representation $h_{11} \in \mathbb{R}^{B \times T \times 2048}$ and compressed retrieval key $q_{\text{768}} = W_{\text{comp,static}}(\text{RMSNorm}(h_{11})) \in \mathbb{R}^{768}$.
+  \item \textbf{Stage 1 — Looped Core (Layers $12..19$, $R \in \{1,2\}$ passes):} $6$ Gated DeltaNet + $2$ Full-Attention layers wrapped with identity-anchored orthogonal residual injection \texttt{OrthoInj}~\cite{huang2026orthoinj2} (modulated by Parcae-style adaptive decay~\cite{parcae2026decay} and fixed-point shaping~\cite{huang2026fixedpoint1} at Layer~\#12 re-entry), $34$ Pass-Gated LoRA adapters~\cite{hu2022lora} ($r=16$, strictly excluding $K/V$ projections and DeltaNet state-write projections \texttt{in\_proj\_kv/a/b} so KV/recurrent states stay immutable for $t \ge 1$), and \texttt{CrossAttn\_DAG} ($4$Q/$2$KV GQA~\cite{ainslie2023gqa}, $d_{\text{dag}}=768$) attached strictly at the post-mixer hook of Layer~\#19.
+  \item \textbf{Stage 2 — Vertical Coda (Layers $20..23$, unlooped):} $3$ Gated DeltaNet + $1$ Full-Attention layer. Frozen in Stage~A/B (validated zero general-text perplexity drift) and \textbf{completely bypassed during v2.2 Sub-DAG routing} via Ghost-Free Early-Exit at Layer~\#19.
+  \item \textbf{Stage 3 — Untied Output Head \& PLSS Postprocessor:} Untied \texttt{lm\_head} (optionally quantized to INT8 with $+0.15\%$ relative PPL drift) followed by zero-copy \texttt{PLSS} \texttt{<PTR\_ID\_k>} entity canonicalization and splicing.
+\end{itemize}
+
+\subsection{3-Tier Physical Memory Hierarchy}
+Table~\ref{tab:tiers} specifies the exact hardware placement, capacity formulas, and operational contracts across GPU HBM, Pinned CPU DRAM, and Cold External Storage.
+
+\begin{table}[h]
+\centering
+\caption{H-L2C v2.2 (\texttt{H-L2C-Mem}) 3-Tier Physical Memory Hierarchy for \texttt{Qwen/Qwen3.5-2B}.}
+\label{tab:tiers}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{2.3cm}p{5.5cm}p{5.2cm}p{3.6cm}@{}}
+\toprule
+\textbf{Memory Tier} & \textbf{Stored Structures} & \textbf{Per-Session Footprint Formula} & \textbf{Hardware Contract} \\
+\midrule
+\textbf{Tier 1: GPU HBM} (Hot Active) &
+$\bullet$ $6$ Full-Attn KV: $16$ BF16 sinks + contiguous 5D KIVI INT8/INT4 pages (\texttt{page\_size=64}) + $128$ BF16 tail.\newline
+$\bullet$ $18$ Gated DeltaNet states: $4$-tap FP32 \texttt{conv\_state} ($1.69$\,MiB) + FP32 ($18.00$\,MiB) or BF16 ($9.00$\,MiB) \texttt{recurrent\_state}.\newline
+$\bullet$ $M_{\text{DAG}}$ $128$-slot VRAM buffer ($\le 192$\,KiB BF16). &
+Full-Attn KV @ $1$K: $12.00$\,MiB (BF16) $\rightarrow$ \textbf{$7.32$\,MiB (INT8)} / \textbf{$4.88$\,MiB (INT4)}.\newline
+Full-Attn KV @ $4$K: $47.51$\,MiB (BF16) $\rightarrow$ \textbf{$25.53$\,MiB (INT8)} / \textbf{$14.09$\,MiB (INT4)}.\newline
+DeltaNet: $19.69$\,MiB (FP32) $\rightarrow$ \textbf{$10.69$\,MiB (BF16)}. &
+Strictly $O(1)$ per request independent of $N_{\text{ctx}}$. Fair SDPA dispatch excludes \texttt{CUDNN\_ATTENTION} to prevent Hopper \texttt{kv\_len>4096} cliff. \\
+\midrule
+\textbf{Tier 2: CPU DRAM} (Warm Store) &
+$\bullet$ \texttt{EvictedPageStore}: exact $12{,}065$ aligned text/token pages + inverted BM25 indices ($6.04$\,MB RAM).\newline
+$\bullet$ \texttt{CenterRadiusParentIndex}: contiguous $[c_P, r_P] \in \mathbb{R}^{3017 \times 1536}$ ($18.5$\,MB FP32, or GPU-resident $9.3$\,MB FP16).\newline
+$\bullet$ Optional \texttt{PreRoPEPageStore}: KIVI-INT8 Pre-RoPE $K/V$ pages + tiny GPU $[c_P, r_P]$ key summaries. &
+$0$\,bytes GPU VRAM for stored pages; $18.5$\,MB host RAM per $3{,}017$ parents ($12{,}065$ chunks). &
+$0.82$\,ms CPU ($<0.05$\,ms GPU) single-GEMV parent scoring; $\le 192$\,KiB H2D transfer for $M_{\text{DAG}}$; zero PCIe stalls during $R=1$ bypass. \\
+\midrule
+\textbf{Tier 3: Disk / WAL} (Cold Persistent) &
+$\bullet$ \texttt{corpus\_index.npz} ($3{,}017$ parents, $12{,}065$ leaves).\newline
+$\bullet$ Append-only \texttt{upserts\_wal.jsonl} for live \texttt{/v1/memory/upsert} durability across restarts. &
+$\approx 22$\,MB compressed archive on disk; replayed into Tier 2 at boot. &
+Never accessed on the hot decode path; WAL replay verified ($3{,}017 \rightarrow 3{,}018$ parents). \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =========================================================================
+% SECTION 03
+% =========================================================================
+\section{Mathematical Formulations, Theorems \& Complexity Analysis}
+
+\subsection{Orthogonal Residual Injection (\texttt{OrthoInj}) \& Bit-Exact $R=1$ Kill-Switch}
+To prevent representation collapse when looping the $8$-layer Core ($t \in \{0, \dots, R-1\}$), pass $t=0$ executes the unmodified backbone on $h_{11}$, caching KV and DeltaNet states. For pass $t \ge 1$, the re-injected hidden state $\tilde{h}^{(t)}$ preserves the exact Prelude anchor $h_{11}$ while injecting only the orthogonal residual component of the previous loop output $h^{(t)}$:
+\begin{equation}
+  \tilde{h}^{(t)} = h_{11} + \alpha_{\text{inj}} \left( h^{(t)} - \frac{\langle h^{(t)}, h_{11} \rangle}{\|h_{11}\|_2^2 + \varepsilon} h_{11} \right), \qquad t \ge 1.
+  \label{eq:orthoinj}
+\end{equation}
+All $34$ Core LoRA projections use pass-indexed gating $\Delta y^{(t)} = \gamma_t B A x$ with $\gamma_0 \equiv 0$. Consequently, under the \textbf{4-State Truth Table}, setting $(R=1, M_{\text{DAG}}=\emptyset)$ guarantees bit-exact equivalence to Stock \texttt{Qwen/Qwen3.5-2B} ($\max|\Delta\text{logits}| = 0.0$).
+
+\subsection{Gated DeltaNet 4-Tap Carry-Over \& Half-Precision State Compression}
+Each of the $18$ linear-attention layers maintains a width-$4$ FP32 causal convolution state $C_\ell \in \mathbb{R}^{B \times d_{\text{conv}} \times 4}$ and a matrix recurrent state $S_\ell \in \mathbb{R}^{B \times H_v \times d_k \times d_v}$ updated via the gated delta rule~\cite{yang2025gateddeltanet}:
+\begin{equation}
+  S_{\ell,t} = \exp(g_{\ell,t}) S_{\ell,t-1} + \beta_{\ell,t} \left( v_{\ell,t} - \exp(g_{\ell,t}) S_{\ell,t-1}^\top k_{\ell,t} \right) k_{\ell,t}^\top.
+  \label{eq:deltanet}
+\end{equation}
+For pass $t \ge 1$, \texttt{in\_proj\_kv/a/b} are bypassed completely and attention reads $S_\ell^{(0)}$ read-only ($+0$\,B state growth). Because $18$ FP32 recurrent states occupy $18 \times 16 \times 128 \times 128 \times 4\text{\,B} = 18.00$\,MiB/session (plus $1.69$\,MiB \texttt{conv\_state} $= 19.69$\,MiB), storing $S_\ell$ in \texttt{BF16}/\texttt{FP16} between steps while upcasting strictly inside the recurrence kernel cuts recurrent storage by exactly $2.0\times$ ($19.69 \rightarrow 10.69$\,MiB/session).
+
+\subsection{Asymmetric KIVI Quantization \& Smooth Page-Granular Eviction}
+Following the channel-outlier asymmetry established by KIVI~\cite{liu2024kivi}, every evicted-to-quantized page $K_p, V_p \in \mathbb{R}^{B \times H_{kv} \times P \times d_h}$ ($P=64$, $b \in \{4, 8\}$, $q_{\max}=2^b-1$) is quantized along orthogonal axes:
+\begin{align}
+  s^K_c &= \frac{\max_{t \in P} K_{t,c} - \min_{t \in P} K_{t,c}}{q_{\max}}, \quad
+  z^K_c = \min_{t \in P} K_{t,c}, \quad
+  \hat{K}_{t,c} = \text{clip}\!\left(\left\lfloor \frac{K_{t,c} - z^K_c}{s^K_c} \right\rceil, 0, q_{\max}\right) \quad\text{(Key, per-channel)}, \label{eq:kivi_k}\\
+  s^V_t &= \frac{\max_{c} V_{t,c} - \min_{c} V_{t,c}}{q_{\max}}, \quad
+  z^V_t = \min_{c} V_{t,c}, \quad
+  \hat{V}_{t,c} = \text{clip}\!\left(\left\lfloor \frac{V_{t,c} - z^V_t}{s^V_t} \right\rceil, 0, q_{\max}\right) \quad\text{(Value, per-token)}. \label{eq:kivi_v}
+\end{align}
+The initial $n_{\text{sink}}=16$ attention sinks~\cite{xiao2024streamingllm} and the newest $R_{\text{res}}=128$ tokens remain unquantized in BF16/FP16. For a $6$-layer Full-Attention backbone ($H_{kv}=2, d_h=256$), raw BF16 storage is $12{,}288$\,B/token ($48.0$\,MiB at $4$K), whereas KIVI reduces compressed-page cost to $6{,}240$\,B/token (INT8, $1.97\times$) and $3{,}264$\,B/token (INT4, $3.76\times$).
+
+When active KV length $L_{\text{act}} > T_{\text{keep}}$, legacy v2.0.4/v2.1 evicted $\max(L_{\text{act}}-T_{\text{keep}}, 512)$ tokens, causing a catastrophic $49.9\%$ window drop ($1025 \rightarrow 513$ tokens) on the very first decode token past $T_{\text{keep}}=1024$. Version 2.2 replaces this with smooth page-aligned eviction:
+\begin{equation}
+  E = \min\!\left(\left\lceil \frac{L_{\text{act}} - T_{\text{keep}}}{P} \right\rceil P,\; L_{\text{act}} - n_{\text{sink}} - 1\right), \qquad P = 64,
+  \label{eq:smooth_evict}
+\end{equation}
+retaining $961/1024$ tokens ($93.85\%$ of the active window) immediately after decode eviction, executed in $O(1)$ slice time over the contiguous 5D quantized page tensor $[B, H_{kv}, N_p, P, d_h]$.
+
+\subsection{Center-Radius Bounding-Box Parent Index (Admissibility Theorem)}
+Mean-pooling $4$ heterogeneous Wikipedia leaves into a single parent vector suffers severe signal dilution (measured intra-parent leaf cosine $= 0.356$ on \texttt{corpus\_index.npz}, capping parent Recall@4 at $39.75\%$). Adapting page-level min-max bounding boxes~\cite{tang2024quest,chen2024arkvale} to semantic Sub-DAG parent super-nodes yields an exact single-GEMV upper bound.
+
+\begin{theorem}[Center-Radius BBox Admissibility \& BLAS GEMV Equivalence]
+Let parent super-node $P$ contain unit-normalized child vectors $\{k_c\}_{c \in P} \subset \mathbb{R}^d$. Define per-coordinate extrema $k_{\min,j} = \min_{c \in P} k_{c,j}$, $k_{\max,j} = \max_{c \in P} k_{c,j}$, center $c_P = \frac{1}{2}(k_{\max} + k_{\min})$, and non-negative radius $r_P = \frac{1}{2}(k_{\max} - k_{\min}) \ge 0$. Then for every query vector $q \in \mathbb{R}^d$:
+\begin{equation}
+  U(q, P) \triangleq \sum_{j=1}^d \max(q_j k_{\min,j},\; q_j k_{\max,j})
+  \;\equiv\; \langle q, c_P \rangle + \langle |q|, r_P \rangle
+  \;=\; \begin{bmatrix} c_P & r_P \end{bmatrix} \begin{bmatrix} q \\ |q| \end{bmatrix}
+  \;\ge\; \max_{c \in P} \langle q, k_c \rangle.
+  \label{eq:cr_bbox}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For each coordinate $j$, if $q_j \ge 0$ then $\max(q_j k_{\min,j}, q_j k_{\max,j}) = q_j k_{\max,j} = q_j(c_{P,j} + r_{P,j}) = q_j c_{P,j} + |q_j| r_{P,j}$. If $q_j < 0$ then $\max(q_j k_{\min,j}, q_j k_{\max,j}) = q_j k_{\min,j} = q_j(c_{P,j} - r_{P,j}) = q_j c_{P,j} + |q_j| r_{P,j}$. Summing over $j=1\dots d$ establishes the exact matrix-vector identity. Moreover, for any $c \in P$ and every $j$, $q_j k_{c,j} \le \max(q_j k_{\min,j}, q_j k_{\max,j})$ because $k_{c,j} \in [k_{\min,j}, k_{\max,j}]$; summing over $j$ and taking $\max_{c \in P}$ yields $U(q,P) \ge \max_{c \in P} \langle q, k_c \rangle$.
+\end{proof}
+Because $CR = [c_P, r_P] \in \mathbb{R}^{N_p \times 2d}$ is precomputed offline once, scoring all $N_p = 3{,}017$ parents reduces to one BLAS/cuBLAS GEMV ($0.82$\,ms on CPU, $24.49\times$ faster than elementwise $\max(\cdot,\cdot)$, max error $2.4 \times 10^{-7}$, $0$ violations across $1{,}206{,}800$ real pairs).
+
+\subsection{Scale-Invariant Epistemic Hop Gate \& Dual-Mode Readout}
+To generalize adaptive 1-hop vs.\ 2-hop routing across a $600\times$ corpus-scale shift (DocStore $N=20$ vs.\ Ext-3K $N=12{,}000$), BM25 term IDF weights are normalized by $\log(1 + N_{\text{docs}})$ so lexical margins stay scale-invariant. Hop-2 triggers when epistemic uncertainty exceeds threshold $\theta_{\text{hop}}$:
+\begin{equation}
+  u_{\text{ep}} = \text{clip}\!\left(0.55\,(1 - \text{cov}(Q, \mathcal{P}_1)) + 0.30\,\exp(-\Delta s_{\text{neural}}) + 0.15\,p(u_{\text{null}}),\; 0, 1\right),
+  \label{eq:epistemic}
+\end{equation}
+where $\text{cov}(Q, \mathcal{P}_1)$ is query term coverage in Hop-1 pages, $\Delta s_{\text{neural}}$ is the top-1 vs.\ top-4 \texttt{CrossAttn\_DAG} logit margin, and $p(u_{\text{null}})$ is the Slot-0 abstention probability.
+
+For readout, Pre-RoPE KV offloading~\cite{sun2025shadowkv} stores unrotated keys $K^{\text{pre}}_p$ in CPU DRAM and re-applies contiguous RoPE positions upon swap-in (resolving positional RoPE mismatch). However, on a $3{:}1$ hybrid model, direct KV swap updates only the $6$ Full-Attention layers ($25\%$), whereas Sub-DAG selective token rematerialization re-runs the bounded $K \le 6$ pages ($\sim 700$ tokens $\le T_{\text{keep}}$) through all $24$ layers, refreshing both the $18$ Gated DeltaNet recurrent states ($75\%$) and the $6$ Full-Attention caches.
+
+% =========================================================================
+% SECTION 04
+% =========================================================================
+\section{Core Algorithms (Pseudocode)}
+
+\begin{algorithm}[H]
+\caption{Vectorized Contiguous KIVI Update \& Smooth Page-64 Eviction (\texttt{FastContiguousKIVICache})}
+\label{alg:fast_kivi}
+\footnotesize
+\KwIn{New $K, V \in \mathbb{R}^{B \times H_{kv} \times T \times d_h}$; sink $n_{\text{sink}}=16$, residual $R_{\text{res}}=128$, page $P=64$, bits $b \in \{4,8\}$, cap $T_{\text{keep}}$}
+\KwOut{Active full-precision $(K_{\text{all}}, V_{\text{all}})$ for SDPA with $O(1)$ bounded HBM footprint}
+Append $(K, V)$ to raw BF16/FP16 cache $(K_{\text{raw}}, V_{\text{raw}})$\;
+$L_{\text{raw}} \leftarrow \text{len}(K_{\text{raw}})$; $\text{excess} \leftarrow L_{\text{raw}} - (n_{\text{sink}} + R_{\text{res}})$\;
+\If{$\text{excess} \ge P$}{
+  $n_{\text{new}} \leftarrow \lfloor \text{excess} / P \rfloor$; reshape middle $n_{\text{new}}\cdot P$ tokens into $[B, H_{kv}, n_{\text{new}}, P, d_h]$\;
+  Compute per-channel Key $(k_q, s^K, z^K)$ via Eq.~\eqref{eq:kivi_k} and per-token Value $(v_q, s^V, z^V)$ via Eq.~\eqref{eq:kivi_v} (pack 4-bit pairs if $b=4$)\;
+  Concatenate along axis $2$ into single contiguous 5D tensors $Q_K, Q_V \in \mathbb{Z}_2^{[B, H_{kv}, N_p, P, d']}$\;
+  Keep only $[0{:}n_{\text{sink}}) \cup [n_{\text{sink}}+n_{\text{new}}P{:})$ in $(K_{\text{raw}}, V_{\text{raw}})$\;
+}
+\If{$L_{\text{raw}} + N_p P > T_{\text{keep}}$}{
+  Compute $E$ via Eq.~\eqref{eq:smooth_evict}; drop oldest $n_{\text{drop}} = \min(N_p, \lfloor E/P \rfloor)$ slices from contiguous $Q_K, Q_V$ in $O(1)$\;
+}
+Single-op vectorized dequantization: $K_d \leftarrow (\text{cast}(Q_K)\cdot s^K + z^K).\text{view}(B, H_{kv}, N_p P, d_h)$ (0 Python loops)\;
+\Return{$\text{cat}([K_{\text{raw}}^{:\,n_{\text{sink}}}, K_d, K_{\text{raw}}^{n_{\text{sink}}:}]),\;\text{cat}([V_{\text{raw}}^{:\,n_{\text{sink}}}, V_d, V_{\text{raw}}^{n_{\text{sink}}:]})$}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Center-Radius BBox Prefetch + Ghost-Free Early-Exit Layer \#19 Question-First 2-Hop Sub-DAG Routing}
+\label{alg:subdag_v22}
+\footnotesize
+\KwIn{Question $Q$; aligned store $\mathcal{S}$ ($12{,}065$ pages); precomputed $CR = [c_P, r_P] \in \mathbb{R}^{N_p \times 2d}$; budget $K=6, T_{\text{keep}}=1024$}
+\KwOut{Selected pages $\mathcal{P}^*$ ($|\mathcal{P}^*| \le K$), bounded prompt tokens ($\le T_{\text{keep}}$), and PLSS-cleaned answer $\hat{a}$}
+Compute Prelude anchor $h_{11} \leftarrow \text{Prelude}_{0..11}(Q)$ and normalized $q_{768} \leftarrow W_{\text{comp,static}}(\text{mean}(h_{11}))$\;
+Score all $N_p$ parents in one GEMV: $s_{\text{bbox}} \leftarrow CR \cdot [q_{768}; |q_{768}|]$; fuse Top-30 with CPU BM25 Hop-1/Hop-2 via RRF $\rightarrow$ Top-15 parents into GPU $M_{\text{DAG}}$\;
+\textbf{Early-Exit Layer \#19 (Hop-1):} Execute Core $[12..19]$ ($R=2$) and read Pass-0 parent + Pass-1 child \texttt{ptr\_logits} from \texttt{CrossAttn\_DAG}; \textbf{EXIT before Coda $[20..23]$ and \texttt{lm\_head}}\;
+Fuse neural scores with BM25 via RRF $\rightarrow$ Hop-1 bridge pages $\mathcal{P}_1$ ($|\mathcal{P}_1|=K/2$); compute $u_{\text{ep}}$ via Eq.~\eqref{eq:epistemic}\;
+\If{2-Hop enabled \textbf{and} ($u_{\text{ep}} > \theta_{\text{hop}}$ or fixed 2-hop)}{
+  Pack \textbf{Question-First}: $Q_2 \leftarrow \text{``Question: ''} + Q + \text{``\textbackslash nBridge: ''} + \text{lead}_{450}(\mathcal{P}_1)$ (truncate at $512$ tokens $\Rightarrow$ $0\%$ Question loss)\;
+  Run Early-Exit Layer \#19 on $Q_2$ $\rightarrow$ fuse with BM25 excluding $\mathcal{P}_1$ $\rightarrow$ $\mathcal{P}_2$; $\mathcal{P}^* \leftarrow \text{sort\_by\_doc\_order}(\mathcal{P}_1 \cup \mathcal{P}_2)$\;
+}
+Pack concise 1-shot prompt with $\mathcal{P}^*$ strictly bounded to $\le 800$ recall tokens ($\le T_{\text{keep}}$ total); run full 24-layer readout (\texttt{subdag\_buffer=None}, zero residual drift)\;
+Apply zero-copy \texttt{PLSSConcisePostprocessor} (splice any \texttt{<PTR\_ID\_k>}, strip boilerplate while preserving abbreviations like \texttt{Inc.}) $\rightarrow$ \Return{$\hat{a}$}\;
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Pre-RoPE Paged KV Offload \& Zero-Reprefill Swap-In (\texttt{PreRoPEPageStore})}
+\label{alg:prerope}
+\footnotesize
+\KwIn{Evicted slice $(K^{\text{pre}}, V)$ of length $T$ from Full-Attn layer $\ell$; active query $Q^{\text{pre}}$; top-$k$ pages $k_{\text{sel}}=4$}
+Split $(K^{\text{pre}}, V)$ into $P=64$ token pages; for each page compute GPU Center-Radius summary $(c_p, r_p) = \frac{1}{2}(\max \pm \min)(K^{\text{pre}}_p)$ and offload KIVI-INT8 $(K^{\text{pre}}_p, V_p)$ to CPU RAM ($0$\,B GPU payload)\;
+On decode / short query ($T_q \le 64$): compute GQA-averaged query $\bar{q} \in \mathbb{R}^{B \times H_{kv} \times d_h}$ and score all offloaded pages on GPU via $\langle \bar{q}, c_p \rangle + \langle |\bar{q}|, r_p \rangle$\;
+Transfer Top-$k_{\text{sel}}$ pages H2D, dequantize $(K^{\text{pre}}_p, V_p)$, re-apply contiguous RoPE starting at $n_{\text{sink}}$, and splice $[K_{\text{sink}}, K_{\text{recalled}}, K_{\text{local}}]$ directly into SDPA (zero 24-layer re-prefill)\;
+\end{algorithm}
+
+% =========================================================================
+% SECTION 05
+% =========================================================================
+\section{Provenance, Derivation Lineage \& Anti-Citation-Chunking Attribution Matrix}
+
+To guarantee academic integrity, avoid novelty collisions at peer review, and eliminate lazy ``citation chunking'' (e.g., dumping uncontextualized citation clusters such as ``[1--15]''), Table~\ref{tab:provenance} maps every architectural mechanism in \texttt{H-L2C v2.2} to its exact origin and strictly bounds our claimed novelty against 2024--2026 literature.
+
+\begin{table}[ht]
+\centering
+\caption{Strict Provenance, Derivation Lineage, and Novelty Boundary Matrix for H-L2C v2.2 (\texttt{H-L2C-Mem}).}
+\label{tab:provenance}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{3.4cm}p{2.3cm}p{5.5cm}p{5.5cm}@{}}
+\toprule
+\textbf{System Component} & \textbf{Origin Class} & \textbf{Exact Lineage / Prior Reference} & \textbf{H-L2C v2.2 Distinction \& Boundary} \\
+\midrule
+H-L2C Prelude--Core--Coda, 34-Gate Pass-Gated LoRA, \texttt{CrossAttn\_DAG} & \textbf{Author Original Architecture} & Conceived by project author on \texttt{Qwen/Qwen3.5-2B}~\cite{qwen2026qwen35} (Gated DeltaNet~\cite{yang2025gateddeltanet}); uses LoRA~\cite{hu2022lora}, GQA~\cite{ainslie2023gqa}, RoPE~\cite{su2024roformer}, FlashAttention-2~\cite{dao2024flashattention2}, AdamW~\cite{loshchilov2019adamw}, and draws on identity-anchored \texttt{OrthoInj}~\cite{huang2026orthoinj2}, fixed-point shaping~\cite{huang2026fixedpoint1}, and Parcae decay~\cite{parcae2026decay} & Preserves bit-exact $R=1$ kill-switch ($0.0$ diff), post-hoc $0.67\%$ parameter adaptation on a $100\%$-frozen hybrid backbone, and read-only $t \ge 1$ state reuse ($+0$\,B growth). \\
+\midrule
+PLSS \texttt{<PTR\_ID\_k>} Zero-Copy Entity Locking & \textbf{Author Original Design} & Derived from author's prior neuro-symbolic U-NSCA specification (\S14.1) & Adapted to concise QA canonicalization ($28.8$\,$\mu$s CPU, $100\%$ intact rate on $n=200$ MuSiQue Dev). \\
+\midrule
+Tier-2 Hashing, Lexical Retrieval \& Rank Fusion & \textbf{Derived SOTA Retrieval Stack} & SimHash~\cite{charikar2002simhash} extended via SpecTemp~\cite{li2026spectemp}, InfoNCE~\cite{oord2018infonce} Fail-Fast contrastive alignment, AVX2 \texttt{VPSHUFB}/\texttt{VPSADBW} popcount~\cite{mula2018avx2popcnt}, Okapi BM25~\cite{robertson2009bm25}, and Reciprocal Rank Fusion~\cite{cormack2009rrf} & Combines $34.7$\,$\mu$s AVX2 LSH and $0.50$\,ms CPU BM25 with neural \texttt{CrossAttn\_DAG} pointers via RRF over $12{,}065$ aligned pages ($0$\,B GPU VRAM). \\
+\midrule
+Asymmetric INT8/INT4 KV Quantization & \textbf{Derived SOTA Building Block} & KIVI~\cite{liu2024kivi} (per-channel Key, per-token Value, $128$-tok residual); attention sinks from StreamingLLM~\cite{xiao2024streamingllm} & \textbf{Not claimed as novel quantization.} Integrated as Tier-1 HBM engine inside contiguous 5D paged cache (\texttt{kv\_cache\_v22\_fast.py}) retaining absolute RoPE~\cite{su2024roformer}. \\
+\midrule
+Center-Radius BBox Parent Index & \textbf{Adapted SOTA Reformulation} & Page min-max bounding boxes from Quest~\cite{tang2024quest} and ArkVale~\cite{chen2024arkvale} & Reformulated algebraically as single BLAS/GPU GEMV $[c_P, r_P][q; |q|]$ ($24.49\times$ faster CPU) over a 2-level semantic Sub-DAG rather than flat KV pages. \\
+\midrule
+Pre-RoPE CPU Page Offloading & \textbf{Derived SOTA Mechanism} & ShadowKV~\cite{sun2025shadowkv} Pre-RoPE offloading + author's U-NSCA Paradox~1 RoPE analysis & Used specifically as an architectural diagnostic comparator on $3{:}1$ Hybrid DeltaNet/Full-Attn LLMs. \\
+\midrule
+Late-2026 Looped \& Shared-KV Positioning & \textbf{Concurrent 2026 Looped Literature} & BeNice!~\cite{prairie2026benice}, Dory1.0-4B~\cite{fishman2026dory}, Looping Deeper Without Growing KV~\cite{leng2026looping}, TALA~\cite{zheng2026tala}, H-LPT~\cite{monea2026hlpt}, Hybrid-Thinker~\cite{hybridthinker2026}; comparison targets Gemma~4~E2B~\cite{google2026gemma4e2b} and Looped-Qwen3.8-Flash-Next~\cite{alesha2026loopedqwen38} & Pre-trained looped models (BeNice!, Dory1.0-4B) intervene during pre-training on Attention/SWA architectures and retain $O(T)$ KV growth; H-L2C locks $O(1)$ memory in \emph{both} loop depth $R$ and context length $T$ post-hoc on a frozen hybrid backbone. \\
+\midrule
+Concurrent Hybrid Memory Systems & \textbf{Concurrent 2026 Hybrid Literature} & Joint KV + DeltaNet state PTQ on Qwen3.5 (\texttt{arXiv:2611.38968}~\cite{shin2026joint}); Asymmetric Virtual Memory Paging (\texttt{arXiv:2605.22416}~\cite{asymmetric2026paging}) & Both operate under \textbf{linear $O(N)$ GPU KV residency}. Neither enforces $O(1)$ HBM eviction nor performs DRAM Sub-DAG selective rematerialization. Note~\cite{shin2026joint} warns 8-bit integer state quantization drops GSM8K ($0.600 \rightarrow 0.345$), motivating Section~08. \\
+\midrule
+\textbf{Core Claimed Novelty (IEEE CAL Focus)} & \textbf{Co-Designed Systems Contribution} & \textit{Uncontested white space across 2024--2026 hybrid serving literature} & (1) Empirical characterization of the \textbf{Hybrid 3:1 Memory-Recovery Asymmetry} (KV-only paging leaves $75\%$ DeltaNet layers unrefreshed; DeltaNet FP32 states dominate $O(1)$ floor); (2) Co-designed \textbf{$O(1)$ HBM KIVI + Sub-DAG Selective 24-Layer Rematerialization} delivering $27.1\times$ KV savings and $3.76\times$--$4.59\times$ $B=32$ throughput. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Anti-Citation-Chunking Writing Rule.} When drafting the 4-page IEEE CAL paper from this RFC, every citation must appear \textbf{attached to its specific technical function in active prose} (e.g., ``\textit{We quantize Keys per channel following KIVI~\cite{liu2024kivi}, whereas Shin~\cite{shin2026joint} studies $O(N)$ joint state quantization without eviction}''), never grouped into unattributed multi-citation strings.
+
+% =========================================================================
+% SECTION 06
+% =========================================================================
+\section{Complete Experimental Chronicle \& Full Session Synthesis}
+
+This section provides the complete, auditable chronological record of every experiment, bug fix, forensic discovery, and hardware benchmark executed across this entire research session on real \texttt{Qwen/Qwen3.5-2B} weights and public held-out benchmarks (WikiText-2~\cite{merity2016wikitext}, GSM8K~\cite{cobbe2021gsm8k}, MATH-500~\cite{hendrycks2021math}, MuSiQue Dev~\cite{trivedi2022musique}).
+
+\subsection{Phase 1: Codebase Hardening, Day-1 H100 Gates \& Two-Stage Training (v2.0.4)}
+\begin{enumerate}
+  \item \textbf{6 Pre-Training Engineering Bug Fixes (19/19 Tests Green):} Fixed Stage~B context-before-QA batching and multi-hop pointer targets; fixed \texttt{W\_comp\_sess} gradient flow ($129\times$ stronger task gradient); added sub-chunked \texttt{lm\_head} loss, cosine LR, and bit-exact activation checkpointing ($0.00$ diff); eliminated per-query allocations in the C++ AVX2 LSH index ($84.5 \rightarrow 34.7$\,$\mu$s at $N=100$K); fixed a multi-block CUDA spinpoll bridge race; hardened the OpenAI-compatible HTTP serving engine with BF16 default and WAL persistence.
+  \item \textbf{Day-1 H100 Hardware Verification:} Confirmed \texttt{strict=True} loading of $1{,}881{,}825{,}088$ frozen text parameters, 4-tap carry-over parity ($\max\text{diff}=1.02\times 10^{-4}$), Untied INT8 \texttt{lm\_head} perplexity drift of only $+0.15\%$ ($+0.0116$ PPL), and $0.0$ max diff on the $R=1$ kill-switch. Established Stock \texttt{Qwen3.5-2B} Full-KV baseline: WikiText-2 PPL $10.5574$, GSM8K $65.00\%$, MATH-500 $37.50\%$, MuSiQue Dev $41.67\%$ EM / $42.96\%$ F1 ($2.70$ Ans-PPL), vs.\ Evicted ($T_{\text{keep}}=1024$) collapse to $0.00\%$ EM / $3.96\%$ F1 ($109.08$ Ans-PPL, $40.4\times$ worse).
+  \item \textbf{Stage A + Stage B v3 Training \& Anti-Forgetting Proof ($35.64$M Total Tokens):} Stage~A ($800$ steps, $13.11$M tokens, $75\%$ reasoning + $25\%$ WikiText-103) lowered WikiText-2 PPL by $-13.4\%$ ($10.5574 \rightarrow 9.1410$). Freezing Stage~A \texttt{OrthoInj} and LoRA while training Stage~B v3 ($1{,}500$ steps on leakage-filtered MuSiQue + WikiText-103 eviction; $4{,}828$ leaked dev records purged) preserved every reasoning gain (\textbf{MATH-500 $57.50\%$ [$+20.0$\,pp]}, \textbf{GSM8K $68.33\%$ [$+3.3$\,pp]}) while achieving $80.0\%$ parent / $52.5\%$ child pointer Recall@4 and cutting evicted MuSiQue Answer PPL $2.0\times$ ($109.08 \rightarrow 54.76$).
+  \item \textbf{Production Export \& External Corpus Diagnostics:} Built the $3{,}017$-parent / $12{,}065$-paragraph external index; discovered unsupervised SpecTemp-SimHash256 collapsed to $2.0\%$ Recall@15 due to question-passage asymmetry, triggering the Fail-Fast InfoNCE$\cdot R_{\text{orth}}$ fallback ($19.75\times$ jump to $39.5\%$ Recall@15). Exported the $25.109$\,MB FP16 adapter + WAL-persistent OpenAI HTTP server ($36.13$\,ms/tok decode after bypassing the Hopper cuDNN $M=1$ stall).
+\end{enumerate}
+
+\subsection{Phase 2: Sub-DAG v2.1 Lossless Pivot \& CPU Adaptive-Hop Prototype}
+Recognizing that v2.0.4's $768$-dim residual vector injection capped MuSiQue EM at $0$--$1.67\%$ and added WikiText-2 drift ($9.14 \rightarrow 9.47$), \textbf{Sub-DAG v2.1} retained the exact trained \texttt{CrossAttn\_DAG} pointer logits to route evicted pages from CPU RAM back into a strictly bounded $\le T_{\text{keep}}$ GPU window with \texttt{subdag\_buffer=None} during answer readout. On NVIDIA L4 (zero retraining): Pure \texttt{CrossAttn\_DAG} 1-Hop jumped MuSiQue EM from $0.00\% \rightarrow 33.33\%$ ($80\%$ of Full-KV, $+6.66$\,pp above BM25-only's $26.67\%$), Hybrid 2-Hop hit $93.33\%$ Any-Support / $70.00\%$ All-Hops recall, WikiText-2 Evicted PPL returned to $9.1861$ (zero residual drift), and Ext-3K jumped $8.0\times$ ($1.67\% \rightarrow 13.33\%$ EM).
+
+An isolated CPU prototype (\texttt{prototypes/v22\_adaptive\_hop/}, $n=200$ MuSiQue Dev, $5$ repeats) further validated scale-invariant $\log(1+N_{\text{docs}})$ epistemic hop gating across the $600\times$ jump from DocStore ($20$ pages) to Ext-3K ($12{,}000$ pages) alongside PLSS zero-copy pointer splicing ($100.0\%$ intact rate, $28.8$\,$\mu$s median), as visualized in Figure~\ref{fig:adaptive_hop}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/v22_adaptive_hop_cpu_pareto.png}
+\caption{CPU adaptive-hop routing Pareto ablation ($n=200$ held-out MuSiQue Dev queries, $K \le 6$ pages, $\le 840$ tokens, $5$ timed repeats) showing scale-invariant $\log(1+N_{\text{docs}})$ epistemic gating bridging Fixed 1-Hop and Fixed 2-Hop across both $20$-page DocStore and $12{,}000$-page Ext-3K.}
+\label{fig:adaptive_hop}
+\end{figure}
+
+\subsection{Phase 3: Forensic CPU Audit — Four Exposed Bugs in v2.0.4 / v2.1}
+Before spending further GPU budget, a deep forensic audit (\texttt{audits/verify\_v21\_bottlenecks\_and\_upgrades.py}) uncovered \textbf{four real code and data defects} in prior evaluations:
+\begin{enumerate}
+  \item \textbf{Hopper Dense-Mask cuDNN SDPA Prefill Cliff (\texttt{backbone\_pt.py:471--480}):} The previously reported $7.60\times$ H100 $32$K prefill speedup ($3.77$\,s vs.\ $28.66$\,s) was an artifact of passing a dense float $-\infty$ causal mask to unguarded Hopper \texttt{CUDNN\_ATTENTION} at $\text{kv\_len} > 4096$ (causing a $12.29\times$ slowdown per $1$K tokens). On L4 without that cliff, Stock $32$K prefill ($5.59$\,s) is $1.34\times$ faster than H-L2C $R=2$ ($7.50$\,s). Prior knowledge finding \texttt{C-87169a0115fa} was corrected transparently.
+  \item \textbf{Ext-3K Neural Child-GID Misalignment (\texttt{evaluate\_v21\_lossless.py:124--128}):} The indexer split $12{,}000$ JSONL paragraphs at \texttt{approx\_chars=1600} into $12{,}065$ chunks, whereas the v2.1 evaluator zipped $12{,}000$ unsplit lines sequentially, shifting \textbf{$11{,}769/12{,}000$} neural child embeddings onto wrong text pages.
+  \item \textbf{Hop-2 Right-Truncation Bug (\texttt{lossless\_page\_router.py:372--373}):} Placing bridge passages before the question with \texttt{max\_length=512} truncated $9.5\%$ of MuSiQue Dev questions ($7.0\%$ completely amputated), explaining why v2.1 Pure 2-Hop ($28.33\%$) trailed Pure 1-Hop ($33.33\%$).
+  \item \textbf{$49.9\%$ Decode Eviction Cliff \& Mean-Pool Parent Dilution:} Legacy \texttt{w\_chunk=512} dropped $512$ tokens on decode token \#1 past $T_{\text{keep}}=1024$; meanwhile mean-pooling diluted $4$ leaves into low-recall parents ($39.75\%$ R@4 vs.\ $82.75\%$ via Center-Radius BBox GEMV).
+\end{enumerate}
+
+\subsection{Phase 4: Real-Hardware NVIDIA L4 Verification of H-L2C v2.2 (\texttt{C-49e258aa9121})}
+After passing $5/5$ CPU invariant tests, the isolated \texttt{hl2c-v2.2/} engine was verified on NVIDIA L4 ($24$\,GB, zero retraining on \texttt{stage\_b\_v3}, Fair SDPA patch active for all baselines). Figure~\ref{fig:v22_l4} and Tables~\ref{tab:l4_multibatch}--\ref{tab:retention_savings} present the complete verified measurements.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/v22_l4_kv_and_subdag_results.png}
+\caption{Real-hardware NVIDIA L4 ($24$\,GB) verification of H-L2C v2.2 (\texttt{C-349235c70e34}): (A) $16$K multi-batch aggregate decode throughput crossing over Stock Full-KV at $B=8$ and reaching $3.76\times$ ($R=2$) to $4.59\times$ ($R=1$) at $B=32$; (B) $1$K evicted GPU KV size and WikiText-2 PPL ($12{,}288$ tokens) under BF16 vs.\ KIVI INT8/INT4; (C) MuSiQue Dev ($T_{\text{keep}}=1024$) EM and Token F1 recovery across v2.1, v2.2, Aligned Ext-3K, and direct zero-reprefill Pre-RoPE KV paging.}
+\label{fig:v22_l4}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Measured Multi-Batch $16$K Scaling ($B=1..32$) and Single-Batch $32$K KV Scaling on Single NVIDIA L4 ($24$\,GB).}
+\label{tab:l4_multibatch}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Variant (Fair SDPA Patched)} & \textbf{Ctx / $B$} & \textbf{GPU KV (MiB)} & \textbf{Total State (MiB)} & \textbf{Peak VRAM (MiB)} & \textbf{Step (ms)} & \textbf{Agg.\ Tok/s} & \textbf{vs.\ Stock} \\
+\midrule
+Stock Full-KV ($R=1$) & $16$K / $B=8$  & $1{,}537.3$ & $1{,}694.8$ & $6{,}603.9$ & $98.06$ & $81.6$ & $1.00\times$ \\
+H-L2C v2.2 KIVI-INT8 1K ($R=2$) & $16$K / $B=8$ & $56.7$ & $214.2$ & $5{,}420.3$ & $88.94$ & $90.0$ & $1.10\times$ \\
+H-L2C v2.2 KIVI-INT8 1K ($R=1$) & $16$K / $B=8$ & $56.7$ & $214.2$ & $4{,}593.3$ & $62.02$ & $129.0$ & $1.58\times$ \\
+\midrule
+Stock Full-KV ($R=1$) & $16$K / $B=16$ & $3{,}074.6$ & $3{,}389.6$ & $9{,}568.9$ & $174.55$ & $91.7$ & $1.00\times$ \\
+H-L2C v2.2 KIVI-INT8 1K ($R=2$) & $16$K / $B=16$ & $113.4$ & $428.4$ & $7{,}223.1$ & $86.33$ & $185.3$ & $2.02\times$ \\
+H-L2C v2.2 KIVI-INT8 1K ($R=1$) & $16$K / $B=16$ & $113.4$ & $428.4$ & $5{,}567.9$ & $63.34$ & $252.6$ & $2.75\times$ \\
+\midrule
+Stock Full-KV ($R=1$) & $16$K / $B=32$ & $6{,}149.2$ & $6{,}779.2$ & $15{,}488.4$ & $335.63$ & $95.3$ & $1.00\times$ \\
+\textbf{H-L2C v2.2 KIVI-INT8 1K ($R=2$)} & $16$K / $B=32$ & \textbf{$226.9$} ($27.1\times$) & \textbf{$856.9$} & $10{,}800.3$ & $89.41$ & \textbf{$357.9$} & \textbf{$3.76\times$} \\
+\textbf{H-L2C v2.2 KIVI-INT8 1K ($R=1$)} & $16$K / $B=32$ & \textbf{$226.9$} ($27.1\times$) & \textbf{$856.9$} & \textbf{$7{,}490.9$} ($2.07\times$) & \textbf{$73.13$} & \textbf{$437.6$} & \textbf{$4.59\times$} \\
+\midrule
+Stock Full-KV ($R=1$) & $32$K / $B=1$  & $384.26$ & $403.95$ & $4{,}361.9$ & $55.48$ & $18.02$ & $1.00\times$ \\
+H-L2C v2.2 BF16 4K ($R=2$) & $32$K / $B=1$ & $47.51$ ($8.09\times$) & $67.20$ & $3{,}902.3$ & $71.54$ & $13.98$ & $0.78\times$ \\
+H-L2C v2.2 KIVI-INT8 4K ($R=2$)* & $32$K / $B=1$ & \textbf{$25.53$} ($15.05\times$) & \textbf{$45.21$} & $3{,}884.1$ & $144.32^*$ & $6.93^*$ & *(Py loop) \\
+H-L2C v2.2 KIVI-INT4 4K ($R=2$)* & $32$K / $B=1$ & \textbf{$14.09$} ($27.27\times$) & \textbf{$33.78$} & $3{,}871.4$ & $247.70^*$ & $4.04^*$ & *(Py loop) \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+{\scriptsize $^*$Measured on initial list-of-blocks Python loop ($\sim 61$ \texttt{torch.cat} calls/layer); replaced in \texttt{kv\_cache\_v22\_fast.py} with contiguous 5D zero-loop tensor ops (GPU speed benchmark queued in \texttt{kaggle\_t4\_cal\_suite.py}).}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Measured $O(1)$ Capability Retention vs.\ $O(N)$ Full-KV Reference Across Quality, Multi-Hop QA, and Reasoning.}
+\label{tab:retention_savings}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Benchmark / Condition} & \textbf{Stock $O(N)$ Full-KV} & \textbf{Stock $O(1)$ Evict 1K} & \textbf{H-L2C v2.2 $O(1)$} & \textbf{$O(1)/O(N)$ Retention} \\
+\midrule
+WikiText-2 PPL ($12{,}288$ tok, $11{,}264$ evicted) & $10.5574$ & $9.9059$ (L4) / $10.7152$ (H100) & \textbf{$8.9413$} (INT8) / \textbf{$8.9992$} (INT4) & \textbf{$>100\%$} ($-15.3\%$ PPL vs.\ Stock) \\
+MuSiQue Dev EM ($n=60$, $T_{\text{keep}}=1024$, DocMem) & $41.67\%$ & $0.00\%$ ($0.0\%$) & \textbf{$28.33\%$} (v2.2 Pure 2H) / $33.33\%$ (v2.1 1H) & \textbf{$68.0\%$--$80.0\%$} \\
+MuSiQue Dev Token F1 ($n=60$, DocMem) & $42.96\%$ & $3.96\%$ ($9.2\%$) & \textbf{$34.83\%$} (v2.2 Pure 2H + PLSS) & \textbf{$81.1\%$} \\
+MuSiQue Aligned Ext-3K ($12{,}065$ pgs, $n=60$) & $(41.67\% / 42.96\%)$ & --- & \textbf{$21.67\%$ EM / $28.06\%$ F1} ($88.33\%$ Any) & \textbf{$52.0\%$ EM / $65.3\%$ F1} ($600\times$ corpus) \\
+Direct Pre-RoPE KV Paging (Zero Re-Prefill, $n=30$) & $41.67\% / 42.96\%$ & $0.00\% / 3.96\%$ & $16.67\%$ EM / $24.06\%$ F1 & $40.0\%$ EM / $56.0\%$ F1 \\
+GSM8K / MATH-500 (BF16 $<4$K; KIVI pending) & $65.00\% / 37.50\%$ & --- & $68.33\% / 57.50\%$ (BF16); KIVI \textbf{TBD} & $105.1\% / 153.3\%$ (BF16) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =========================================================================
+% SECTION 07
+% =========================================================================
+\clearpage
+\section{Architectural Design Rationale (Why Every Decision Exists)}
+
+To allow seamless continuation without re-litigating ruled-out dead ends, each critical design decision in \texttt{H-L2C v2.2} is tied explicitly to the failure mode it solved:
+\begin{enumerate}
+  \item \textbf{Why Lossless Page Routing Replaced $768$-dim Residual Vector Injection:} Passing compressed semantic vectors through \texttt{CrossAttn\_DAG} into Layer~\#19's residual stream cannot transmit exact unseen proper nouns or multi-digit numbers ($0$--$1.67\%$ MuSiQue EM) and perturbs language modeling ($+0.33$ WT2 PPL). Using \texttt{CrossAttn\_DAG} strictly as a \emph{learned pointer router} while setting \texttt{subdag\_buffer=None} during generation eliminates residual drift completely and lifts EM to $28.33$--$33.33\%$ without touching weights.
+  \item \textbf{Why Sub-DAG Token Rematerialization Outperforms Pre-RoPE KV Swapping on $3{:}1$ Hybrids:} On pure Transformers, ShadowKV/Quest KV swapping restores $100\%$ of attention layers. On \texttt{Qwen3.5-2B}, $18/24$ layers ($75\%$) are Gated DeltaNet recurrences whose fixed-size state matrices $S_\ell$ cannot attend to swapped Full-Attention KV tensors. Re-materializing only the top $K \le 6$ pages ($\sim 700$ tokens) through all $24$ layers refreshes both branches simultaneously ($+11.66$\,pp EM / $+10.77$\,pp F1 observed gap).
+  \item \textbf{Why \texttt{FastContiguousKIVICache} Replaced \texttt{List[QuantizedKVBlock]}:} Quantizing every $64$-token page into a separate Python object created $61$ small tensors per layer at $4$K context, triggering $\sim 732$ Python dequantization calls and $12$ multi-tensor \texttt{torch.cat} allocations per decode token ($71.5 \rightarrow 144.3$\,ms INT8; $247.7$\,ms INT4 at $B=1$). Packing all quantized pages into a single contiguous 5D tensor $[B, H_{kv}, N_p, P, d']$ collapses dequantization to one vectorized GPU op.
+  \item \textbf{Why Question-First Hop-2 Packing \& Concise PLSS Matter:} Placing bridge text ahead of the question truncated $9.5\%$ of questions at $512$ tokens; inverting the order to \texttt{Question: ... \textbackslash nBridge Evidence:} cuts truncation to $0.0\%$ and restores Pure 2-Hop above Pure 1-Hop ($28.33\%$ vs.\ $21.67\%$ EM; $34.83\%$ vs.\ $30.41\%$ F1). Concise 1-shot prompting + PLSS nearly doubles Token F1 across every variant, though shorter responses remove incidental substring-match EM credits observed on verbose v2.1 sentences.
+  \item \textbf{Why Ghost-Free Early-Exit Stops at Layer~\#19:} \texttt{CrossAttn\_DAG} pointer logits depend exclusively on Prelude $[0..11]$ and Looped Core $[12..19]$. Skipping Coda $[20..23]$ and \texttt{lm\_head} during routing guarantees bit-exact $0.000000$ pointer logit parity while reducing routing latency ($464.9 \rightarrow 262.2$\,ms on Ext-3K together with BBox GEMV).
+  \item \textbf{Why Unrelated EoE Weight-Space Drifters Were Excluded from v2.2:} Quantitative auditing on Layer~\#15 of \texttt{Qwen3.5-2B} (\texttt{C-4cb42e6d6cd4}) showed a rank-$16$ frozen basis captures only $3.3\%$--$19.5\%$ of weight energy (effective rank $680$--$1{,}577$), requires mandatory Phase-2 retraining from $R=0$, incurs $10.39\times$ DoRA row-norm FLOP overhead, and does not bound Prelude/Coda KV ($96.9\%$ of KV at $32$K). Keeping \texttt{H-L2C v2.2} strictly focused on hybrid memory hierarchy prevents scope dilution.
+\end{enumerate}
+
+\clearpage
+% =========================================================================
+% SECTION 08
+% =========================================================================
+\section{Pending Ablations, Open Work \& Continuation Roadmap}
+
+\begin{warnbox}{Remaining Experimental Gaps Required Before Final IEEE CAL Submission}
+Four targeted experiments remain unmeasured on GPU and are already coded and CPU-verified inside \texttt{hl2c-v2.2/kaggle/kaggle\_t4\_cal\_suite.py} for zero-Qualia-cost execution on external GPUs (Kaggle \texttt{T4 x2} free $30$\,hr/wk quota or Modal free tier):
+\begin{enumerate}
+  \item \textbf{Reasoning Regression Check under KIVI \& DeltaNet Half-Precision (\texttt{GSM8K} $n=40$, \texttt{MATH-500} $n=30$):} Directly measures whether KIVI INT8, KIVI INT8 + DeltaNet BF16/FP16, or KIVI INT4 degrades multi-step chain-of-thought math accuracy (essential given \texttt{arXiv:2611.38968}~\cite{shin2026joint}'s finding that $8$-bit integer state quantization hurts GSM8K without error feedback).
+  \item \textbf{Matched Same-Pages Causal Hybrid $3{:}1$ Ablation ($n=60$ MuSiQue Dev):} Using \texttt{freeze\_deltanet\_state=True} in \texttt{kv\_cache\_v22\_fast.py}, compares \textbf{Arm A} (exact retrieved pages injected into $6$ Full-Attn KV caches with all $18$ DeltaNet states locked at their post-distractor evicted state) against \textbf{Arm B} (identical pages rematerialized through all $24$ layers) and \textbf{Arm C} (BM25-only under the identical concise PLSS prompt). Eliminates every sample-size and page-selection confound.
+  \item \textbf{Vectorized \texttt{FastContiguousKIVICache} $B=1, 4$K Speedup + Pinned PCIe H2D DMA Profiling:} Verifies removal of the Python block-loop slowdown at $B=1$ and measures pinned-memory $1.50$\,MiB ($4 \times 64$-tok KIVI-INT8, $6$ layers) Host$\rightarrow$GPU transfer time plus Roofline HBM bandwidth utilization vs.\ L4's $300$\,GB/s peak.
+  \item \textbf{Sample-Size \& Kernel Polish (Optional Camera-Ready Strengthening):} Expand MuSiQue Dev to $n=200$ (or add $16$K RULER / Needle-in-a-Haystack), test $B=64$ at $16$K with DeltaNet BF16 ($10.69$\,MiB/seq), and replace vectorized PyTorch dequant with a single-pass fused Triton dequant-attention kernel.
+\end{enumerate}
+\end{warnbox}
+
+\paragraph{External GPU Execution Paths (\$0 Qualia GPU Spend).}
+\begin{itemize}
+  \item \textbf{Kaggle \texttt{T4 x2} ($2 \times 16$\,GB, FP16, $30$\,hr/wk free) vs.\ Existing JAX/TPU v5e-8 Training Track:} For PyTorch/CUDA v2.2 evaluation and KIVI profiling, upload \texttt{hl2c-v2.2-complete-release.zip} as a private Kaggle Dataset, attach to a Kaggle Notebook (GPU \texttt{T4 x2}, Internet ON), and run \texttt{kaggle\_t4\_cal\_suite.py} (if automating via Qualia's Kaggle MCP, authenticate \texttt{https://www.kaggle.com/mcp} in \textit{Customize agent $>$ MCP Servers} with Header Name \texttt{Authorization} and Value \texttt{Bearer KGAT\_...}, then toggle reconnect). For future full adapter retraining at $\$0$ cost on \textbf{Kaggle TPU v5e-8 ($20$\,hr/wk free)}, the frozen v2.0.4 repository already contains a standalone Flax NNX/JAX track (\path{hl2c-adapter-v2.0.4/hl2c_adapter/jax_tpu/qwen35_nnx.py} and \path{scripts/train_tpu_v5e8.py} using \texttt{deltanet-tpu} Pure DP=8); note that the PyTorch KIVI/SDPA v2.2 inference scripts remain CUDA-only and target \texttt{T4 x2}/L4.
+  \item \textbf{Modal Starter Tier (\$30/mo free credits, per-second L4/A10G billing):} Install \texttt{modal} CLI locally and run \texttt{kaggle\_t4\_cal\_suite.py} on a single L4 in $\sim 15$ minutes ($\approx \$0.25$ out of Modal's monthly free grant) with native BF16 support matching prior L4 runs.
+\end{itemize}
+
+% =========================================================================
+% SECTION 09
+% =========================================================================
+\section{Tactical Blueprint for Maximizing IEEE CAL Acceptance Rate}
+
+This section synthesizes the official November 2025 \textbf{IEEE Computer Architecture Letters (CAL)} editorial guidance from Editor-in-Chief Sudhanva Gurumurthi and Associate EIC Mattan Erez~\cite{gurumurthi2025cal}, together with IEEE PSPB AI-disclosure rules~\cite{ieee2026pspb}, into a concrete acceptance-maximization playbook.
+
+\subsection{Editorial Realities \& Gatekeeping Mechanics (2025--2026)}
+\begin{itemize}
+  \item \textbf{Format \& Scope:} Strictly \textbf{4 pages} (IEEE two-column format) for early, novel, high-impact ideas in computer architecture, microarchitecture, memory systems, and workload characterization (aligned with ISCA/MICRO/HPCA/ASPLOS; best positioned $\ge 12$ months ahead of a full conference/Transactions paper)~\cite{gurumurthi2025cal}.
+  \item \textbf{Acceptance Rate \& Turnaround:} Acceptance fluctuates around \textbf{$\sim 35\%$}, with $\sim 85\%$ of 2025 submissions receiving a first decision within $30$ days (remainder within $60$ days). First-pass Accept is rare; most accepted manuscripts go through \textbf{Revise \& Resubmit (6 weeks, second review round)} or \textbf{Minor Revision (1 week)}~\cite{gurumurthi2025cal}.
+  \item \textbf{EIC Desk-Screening Gate:} Every submission is screened \emph{first} by the EIC for (i) genuine computer-architecture scope and (ii) minimum technical substance before assignment to an Associate Editor~\cite{gurumurthi2025cal}.
+  \item \textbf{Submission Rules:} Under IEEE Computer Society policy, a manuscript under CAL review \textbf{cannot be concurrently submitted to any conference}. Posting preprints on \textbf{arXiv} is actively encouraged, and top papers are invited to \textit{Best of CAL} at HPCA~\cite{gurumurthi2025cal}.
+\end{itemize}
+
+\subsection{4-Page Column-by-Column Space Allocation (Passing EIC Desk Screen)}
+To guarantee the paper reads as a \textbf{Memory-Systems / Computer Architecture Letter} rather than an NLP/ML adapter paper (the \#1 desk-rejection trap), allocate the 8 columns strictly as follows:
+\begin{enumerate}
+  \item \textbf{Page 1, Col.\ 1 (Title, Abstract, Introduction):} Lead immediately with the \textbf{HBM memory-capacity and bandwidth wall} of $3{:}1$ Hybrid Linear/Full-Attention LLM serving ($B=32, 16$K on $24$\,GB L4). State three sharp architecture contributions: (1) characterizing DeltaNet state dominance \& KV-paging failure on $75\%$ recurrent layers, (2) tiered $O(1)$ HBM KIVI + DRAM Sub-DAG BBox selective rematerialization, and (3) real-hardware L4 throughput/VRAM/accuracy proof.
+  \item \textbf{Page 1, Col.\ 2 -- Page 2, Col.\ 1 (Architectural Motivation \& Characterization):} Present the $3{:}1$ hybrid memory breakdown ($19.69$\,MiB DeltaNet vs.\ $7.32$\,MiB KIVI-INT8 KV = $73\%$ state floor), the Hopper \texttt{kv\_len>4096} cuDNN SDPA microarchitectural cliff ($12.29\times$), and the matched causal comparison showing why pure KV swapping fails to refresh $18$ DeltaNet states.
+  \item \textbf{Page 2, Col.\ 2 -- Page 3, Col.\ 1 (\texttt{H-L2C-Mem} System Architecture):} One crisp hardware block diagram (Tier-1 HBM contiguous 5D KIVI + Tier-2 DRAM Center-Radius BBox GEMV + Early-Exit \#19 router + 24-layer selective rematerialization) plus Eq.~\eqref{eq:cr_bbox} and Alg.~\ref{alg:fast_kivi} in compact form. Omit NLP prompt-engineering minutiae; treat PLSS in two sentences as a $28.8$\,$\mu$s zero-copy host postprocessor.
+  \item \textbf{Page 3, Col.\ 2 -- Page 4, Col.\ 1 (Hardware Evaluation \& Roofline):} Three dense high-impact displays: (Fig.\ 1) Multi-Batch $B=1..32$ $16$K Throughput \& HBM Bandwidth vs.\ Peak VRAM; (Table 1) $O(1)$ vs.\ $O(N)$ Quality Retention (WT2 PPL, MuSiQue DocMem/Ext-3K, GSM8K/MATH-500 under KIVI); (Table 2) Controlled Same-Pages Causal Hybrid $3{:}1$ Ablation + PCIe DMA breakdown.
+  \item \textbf{Page 4, Col.\ 2 (Related Work, Conclusion, AI Disclosure, Compact References):} Position explicitly against KIVI~\cite{liu2024kivi}, Quest~\cite{tang2024quest}, ShadowKV~\cite{sun2025shadowkv}, and 2026 hybrid papers~\cite{shin2026joint,asymmetric2026paging} ($10$--$14$ targeted citations, zero citation chunking).
+\end{enumerate}
+
+\subsection{Top-6 Reviewer Attack Vectors \& Pre-Engineered Defenses}
+\begin{table}[h]
+\centering
+\caption{Pre-Engineered Defense Matrix Against the Top-6 IEEE CAL Reviewer Objections.}
+\label{tab:cal_defense}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{4.2cm}p{5.5cm}p{6.5cm}@{}}
+\toprule
+\textbf{Reviewer Attack} & \textbf{Why It Triggers Rejection} & \textbf{Verified Countermeasure in \texttt{H-L2C-Mem}} \\
+\midrule
+1. ``Out of scope (NLP/ML paper, not Architecture).'' & Highlighting LoRA, prompts, or fine-tuning loses the EIC desk screen. & Frame $100\%$ around \textbf{GPU HBM--DRAM Memory Hierarchy}, Roofline bandwidth, $27.1\times$ KV reduction, $4.59\times$ $B=32$ throughput, and $3{:}1$ hybrid state-refresh mechanics. \\
+2. ``Just combining KIVI + Quest.'' & Component stacking fails CAL novelty bar. & Anchor novelty on the \textbf{Hybrid 3:1 KV-Paging Failure} (Arm~A vs.\ Arm~B causal proof) + $O(1)$ selective rematerialization, separating clearly from $O(N)$ works~\cite{shin2026joint,asymmetric2026paging}. \\
+3. ``$B=1$ KIVI is slower than BF16!'' & Python per-block loop hurt $B=1, 4$K ($144.3$\,ms). & Benchmark contiguous 5D \texttt{FastContiguousKIVICache} (and optional fused Triton dequant kernel) so $B=1$ matches/beats BF16 alongside $B=32$ $4.59\times$ gain. \\
+4. ``Does KV/State compression hurt reasoning?'' & \cite{shin2026joint} showed 8-bit integer state quantization drops GSM8K. & Report real \texttt{GSM8K} + \texttt{MATH-500} scores from \texttt{kaggle\_t4\_cal\_suite.py} across BF16, KIVI-INT8, DeltaNet-BF16, and KIVI-INT4. \\
+5. ``Fairness of Stock baseline (SDPA bug)?'' & Unfair baseline invalidates speedups. & Explicitly document fixing the Hopper cuDNN SDPA cliff for \emph{all} models and report fair L4 $B=1$ and $B=32$ numbers honestly. \\
+6. ``Used AI coding assistant (Qualia)?'' & Undisclosed AI assistance violates IEEE ethics. & Include transparent IEEE PSPB \S8.2.1.D Acknowledgments disclosure (below) + publish fully reproducible code \& tests. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Copy-Ready IEEE PSPB \S8.2.1.D Disclosure Statement~\cite{ieee2026pspb}.}
+\begin{quote}\small\itshape
+\textbf{Acknowledgments:} The author conceived the core architectural ideas (Sub-DAG hierarchical memory routing, PLSS zero-copy entity locking, and H-L2C looped hybrid memory formulation) and directed the experimental methodology. The author used Qualia, an AI-assisted computational research environment, to assist with code implementation, test automation, profiling scripts, and manuscript editing. All code, mathematical derivations, and empirical results were reviewed and verified by the author, who assumes full responsibility for the work.
+\end{quote}
+
+% =========================================================================
+% SECTION 10
+% =========================================================================
+\section{Repository, Dedicated Test Suite \& Artifact Reproducibility Index}
+
+Every artifact from this research session is bundled cleanly inside \texttt{hl2c-v2.2-complete-release.zip} (excluding the $4.5$\,GB base \texttt{Qwen/Qwen3.5-2B} Hugging Face weights, which auto-download via \texttt{snapshot\_download} on demand):
+\begin{itemize}
+  \item \textbf{Formal RFC Specification:} \path{hl2c-v2.2/docs/HL2C_v22_RFC_Specification.tex}, compiled \path{HL2C_v22_RFC_Specification.pdf}, and \path{references.bib}.
+  \item \textbf{GitHub Academic-Lab Documentation (Bilingual EN/JA):} \path{hl2c-v2.2/ARCHITECTURE.md}, \path{hl2c-v2.2/README.md}, \path{hl2c-v2.2/README.ja.md}, and \path{hl2c-v22-kv-subdag-upgrade-plan.md}.
+  \item \textbf{Core v2.2 Modules:} \path{hl2c-v2.2/hl2c_v22/kv_cache_v22.py}, \path{kv_cache_v22_fast.py}, and \path{subdag_v22.py}.
+  \item \textbf{Dedicated Automated Test Suite (\path{hl2c-v2.2/tests/}):} Single-command runner \texttt{python3} \path{hl2c-v2.2/tests/run_all_tests.py} executing \path{test_v22_cpu.py} ($5$ core invariants), \path{test_v22_fast_cpu.py} (vectorized KIVI + $2\times$ DeltaNet BF16 + causal freeze hook), \path{test_forensic_invariants.py} (Theorem~1 BBox admissibility on real $3{,}017$ parents + KIVI outlier SNR), and \path{kaggle_t4_cal_suite.py} \texttt{--cpu-smoke}.
+  \item \textbf{Evaluation Scripts, Results \& Figures:} \path{hl2c-v2.2/scripts/eval_v22_gpu0_kv_scaling.py}, \path{eval_v22_gpu1_subdag_qa.py}, \path{hl2c-v2.2/kaggle/kaggle_t4_cal_suite.py}, \path{hl2c-v2.2/artifacts/v22_gpu0_kv_results.json}, \path{v22_gpu1_subdag_results.json}, \path{v22_l4_kv_and_subdag_results.svg}, \path{audits/verify_v21_bottlenecks_and_upgrades.py}, and \path{hl2c-adapter-v2.0.4/artifacts/production_release/adapter_v204_fp16.pt} ($25.11$\,MB FP16) + \path{corpus_index.npz} ($3{,}017$ parents / $12{,}065$ chunks).
+  \item \textbf{Workspace Knowledge Graph Provenance:} Canonical claims \texttt{C-49e258aa9121} ($37$-row L4 benchmark table), \texttt{C-c952c27fd6b4} (synthesized v2.2 finding), \texttt{C-349235c70e34} (3-panel L4 figure), \texttt{C-3219ff38ec6a} (forensic audit), \texttt{C-87169a0115fa} (corrected Hopper SDPA finding), \texttt{C-d6a379f95c2b} (Ext-3K alignment audit), \texttt{C-219de6be121b} (v2.1 lossless pivot), and \texttt{C-cd8722fe2660} (Stage~A/B v3 anti-forgetting verification).
+\end{itemize}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
