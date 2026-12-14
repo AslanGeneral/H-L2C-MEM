@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # H-L2C v2.2 — O(1) Hierarchical Loop-to-Cache & Hybrid 3:1 Memory System for Qwen3.5-2B
 
 **H-L2C v2.2** is a PyTorch inference, KV-cache compression, and Sub-DAG selective rematerialization system tailored for **Hybrid 3:1 (18 Gated DeltaNet + 6 Full-Attention)** language models (`Qwen/Qwen3.5-2B`).
