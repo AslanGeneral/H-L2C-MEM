@@ -89,7 +89,7 @@ python3 examples/attach_adapter_to_qwen35.py --mode arkvale --t-keep 1024
 | **RULER-Core 32K (`n=10/task`, Overall%)** | `65.25` | `4.00` | — | — | — | — | **`25.50`** (`6.38x` vs StreamingLLM; `QA_MultiDoc` `10.0%` via Sub-DAG 1K vs `0.0%`) |
 
 ![L4 causal ablation, reasoning, and RULER-Core](results/l4_sm89/hl2c_v22_l4_causal_reasoning_ruler.png)
--# noted all of those benchmarked are rated on non thinking mode for both looped and non looped
+<small>Noteworthy, all of those benchmarks are evaluated in non-thinking mode for both looped and non-looped models.</small>
 ---
 
 ## Citation & License Notes
