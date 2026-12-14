@@ -27,7 +27,7 @@ This repository contains the complete, self-contained core runtime, pre-trained 
 pip install -r requirements.txt
 ```
 
-### 2. Verify everything on CPU (`$0 GPU`, ~25 seconds)
+### 2. Verify on CPU
 ```bash
 python3 hl2c-v2.2/tests/run_all_tests.py
 python3 examples/attach_adapter_to_qwen35.py --tiny-cpu
@@ -95,4 +95,3 @@ python3 examples/attach_adapter_to_qwen35.py --mode arkvale --t-keep 1024
 ## Citation & License Notes
 - Base model weights (`Qwen/Qwen3.5-2B`) are subject to their upstream Apache-2.0 license on Hugging Face.
 - Full technical RFC specification and bibliography live in `hl2c-v2.2/docs/HL2C_v22_RFC_Specification.pdf` and `hl2c-v2.2/docs/references.bib`.
-=======
