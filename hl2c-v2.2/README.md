@@ -172,12 +172,10 @@ hl2c-v2.2/
 | **2** | **Matched Same-Pages Causal Hybrid `3:1` Ablation (`n=60`)** | Current Pre-RoPE (`n=30`, `16.67%` EM) vs. Rematerialization (`n=60`, `28.33%` EM) differs in sample count and page-selection path. Controlled `freeze_deltanet_state=True` vs. `False` on identical pages isolates the 75% DeltaNet effect causally. | `kaggle_t4_cal_suite.py` (Block 2) |
 | **3** | **Single-Batch (`B=1, 4K`) Contiguous KIVI & PCIe DMA Profiling** | Reference prototype `KIVIHybridKVCache` used a Python block loop (`144.3 ms/tok` at `B=1`). Must measure GPU speedup of `FastContiguousKIVICache` and real pinned-memory H2D DMA latency. | `kaggle_t4_cal_suite.py` (Block 3) |
 
-## 8. AI-Assistance Disclosure & Citation
-
-### IEEE PSPB Operations Manual §8.2.1.D Disclosure
+## 8. AI-Assistance Acknowledgement
 
 > *Acknowledgments: The author conceived the core architectural ideas (Sub-DAG hierarchical memory routing, PLSS zero-copy entity locking, and H-L2C looped hybrid memory formulation) and directed the experimental methodology. The author used Qualia, an AI-assisted computational research environment, to assist with code implementation, testing environment of L4 GPU. All code, mathematical derivations, and empirical results were reviewed and verified by the author, who assumes full responsibility for the work.*
-### BibTeX Citation / 引用形式
+### BibTeX Citation
 
 ```bibtex
 @techreport{hl2c2026mem,
