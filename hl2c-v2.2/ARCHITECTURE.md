@@ -1,5 +1,4 @@
 # H-L2C (`H-L2C-Mem` v2.2) — System Architecture & Ontology Specification
-# H-L2C (`H-L2C-Mem` v2.2) — システムアーキテクチャおよび構成要素仕様書
 
 [![Language](https://img.shields.io/badge/Format-Bilingual%20EN%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E-1e3a8a)](README.ja.md)
 [![RFC Monograph](https://img.shields.io/badge/RFC%20PDF-15%20Pages%20%7C%2037%20Refs-d97706)](docs/HL2C_v22_RFC_Specification.pdf)
