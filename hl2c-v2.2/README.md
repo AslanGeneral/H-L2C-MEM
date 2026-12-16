@@ -1,6 +1,6 @@
 # H-L2C-MEM
 
-**O(1) Tiered GPU–DRAM KV-Cache & Hierarchical Sub-DAG Selective Rematerialization for 3:1 Hybrid LLMs**
+**O(1) Tiered GPU–DRAM KV-Cache & Hierarchical Sub-DAG Selective Rematerialization for 3:1 Hybrid Looped LLMs**
 
 [![Backbone](https://img.shields.io/badge/Backbone-Qwen%2FQwen3.5--2B-0f766e)](ARCHITECTURE.md)
 [![Adapter](https://img.shields.io/badge/Adapter-12.54M%20Params%20(0.67%25)-2563eb)](ARCHITECTURE.md)
