@@ -14,7 +14,7 @@
 ---
 
 > [!IMPORTANT]
-> **Verified Hardware Scope**: All v2.2 KV scaling, multi-batch throughput, WikiText-2 perplexity, and MuSiQue multi-hop QA numbers below were measured on real **NVIDIA L4 (24 GB)** hardware under **zero retraining** on top of the frozen `stage_b_v3` adapter (`12,535,077` parameters, `25.109 MB` FP16). Remaining IEEE CAL causal and reasoning checks are pre-packaged in [`kaggle/kaggle_t4_cal_suite.py`](kaggle/kaggle_t4_cal_suite.py) for free Kaggle `T4 x2` execution.
+> **Verified Hardware Scope**: All v2.2 KV scaling, multi-batch throughput, WikiText-2 perplexity, and MuSiQue multi-hop QA numbers below were measured on real **NVIDIA L4 (24 GB)** hardware under **zero retraining** and non-thinking mode on top of the frozen `stage_b_v3` adapter (`12,535,077` parameters, `25.109 MB` FP16). Remaining IEEE CAL causal and reasoning checks are pre-packaged in [`kaggle/kaggle_t4_cal_suite.py`](kaggle/kaggle_t4_cal_suite.py) for free Kaggle `T4 x2` execution.
 
 ---
 
