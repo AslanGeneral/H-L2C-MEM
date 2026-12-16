@@ -3,7 +3,6 @@
 **O(1) Tiered GPU–DRAM KV-Cache & Hierarchical Sub-DAG Selective Rematerialization for 3:1 Hybrid LLMs**
 [![Backbone](https://img.shields.io/badge/Backbone-Qwen%2FQwen3.5--2B-0f766e)](ARCHITECTURE.md)
 [![Adapter](https://img.shields.io/badge/Adapter-12.54M%20Params%20(0.67%25)-2563eb)](ARCHITECTURE.md)
-[![Tests](https://img.shields.io/badge/CPU%20Tests-4%2F4%20Suites%20PASS-16a34a)](tests/run_all_tests.py)
 
 [(`README.md`)](README.md) | [Architecture Specification (`ARCHITECTURE.md`)](ARCHITECTURE.md)
 
