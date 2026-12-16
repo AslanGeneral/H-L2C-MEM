@@ -53,7 +53,7 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 | `Stock Full-KV O(N)` (ref @ `32K`) | `384.26 MiB` (`32K`) | `403.95 MiB` (`32K`) | `10.5574` | — |
 | `Stock Evict-1K BF16 (w=512)` | `12.00` / `48.26 MiB` | `31.69` / `67.95 MiB` | `9.9059` | — |
 | `H-L2C-MEM Smooth-64 BF16` | `12.00` / `47.51 MiB` | `31.69` / `67.20 MiB` | `8.9456` | `0.00%` |
-| **`H-L2C-MEM Smooth-64 KIVI-INT8`** | **`7.32` / `25.53 MiB`** (`15.05x` vs `32K`) | **`27.00` / `45.21 MiB`** | **`8.9413`** | **`-0.05%` (Zero Drift)** |
+| **`H-L2C-MEM Smooth-64 KIVI-INT8`** | **`7.32` / `25.53 MiB`** (`15.05x` vs `32K`) | **`27.00` / `45.21 MiB`** | **`8.9413`** | **`-0.05%`** |
 | **`H-L2C-MEMSmooth-64 KIVI-INT4`** | **`4.88` / `14.09 MiB`** (`27.27x` vs `32K`) | **`24.57` / `33.78 MiB`** | **`8.9992`** | **`+0.60%`** |
 
 ### 2.3. Multi-Hop Factual QA Recovery (`MuSiQue Dev`, `T_keep = 1024`)
@@ -62,8 +62,8 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Stock Full-KV O(N)` (Upper Bound) | `60` | `41.67` | `42.96` | — | — | — |
 | `Sub-DAG OFF` (Evicted `1K` Collapse) | `60` | `0.00` | `6.59` | — | — | `0.0 ms` |
-| **`H-L2C-MEM DocMem Pure 2-Hop` (FixedQ + EarlyExit + PLSS)** | `60` | **`28.33`** | **`34.83`** (`2.10x` v2.1) | `80.00` | `35.00` | **`193.9 ms`** |
-| **`H-L2C-MEM Ext-3K Aligned 12,065 + BBox + PLSS`** | `60` | **`21.67`** (`+8.34 pp`) | **`28.06`** (`2.27x`) | **`88.33`** (`+26.7 pp`) | **`38.33`** (`+11.7 pp`) | **`262.2 ms`** (`1.77x`) |
+| **`H-L2C-MEM DocMem Pure 2-Hop` (FixedQ + EarlyExit + PLSS)** | `60` | **`28.33`** | **`34.83`** | `80.00` | `35.00` | **`193.9 ms`** |
+| **`H-L2C-MEM Ext-3K Aligned 12,065 + BBox + PLSS`** | `60` | **`21.67`** | **`28.06`** | **`88.33`**) | **`38.33`** | **`262.2 ms`** |
 | `H-L2C-MEM Direct Pre-RoPE KV Paging` (Zero Re-Prefill) | `30` | `16.67` | `24.06` | — | — | *(Direct KV Swap)* |
 
 ---
