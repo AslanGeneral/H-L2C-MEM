@@ -77,7 +77,6 @@ python3 examples/attach_adapter_to_qwen35.py --mode arkvale --t-keep 1024
 | `H-L2C KIVI-INT8 1K FP16-DN` (`O(1)`) | 2 | 512 | `32` | `48` | `187.02` (`187.86` @ direct 16K) | `11,659.5` |
 | **`H-L2C KIVI-INT8 1K FP32-DN` (`O(1)`, micro-chunk)** | **2** | **`128`** | **`48`** | `64` | **`282.06` (`5.40x` vs Stock Full-16K)** | **`8,053.5`** (`6,576.5` @ `B=32`) |
 
-![Physical Tesla T4 systems cliff](results/t4_sm75/hl2c_v22_t4_sm75_systems_cliff.png)
 
 ### 2. NVIDIA L4 (`sm_89`, 24 GB, Native BF16) — Causal Hybrid 3:1 Memory Law & Reasoning
 
@@ -87,9 +86,6 @@ python3 examples/attach_adapter_to_qwen35.py --mode arkvale --t-keep 1024
 | **GSM8K (`n=100`, Exact%)** | `67.0` | — | `67.0` (`R=2` KIVI-8) | — | — | — | **`67.0`** (`p=1.0` vs BF16 `68.0`) |
 | **MATH-500 (`n=100`, Exact%)** | `30.0` | — | — | — | — | — | **`53.0`** (`+23.0 pp`, `p=0.000117` vs Stock) |
 | **RULER-Core 32K (`n=10/task`, Overall%)** | `65.25` | `4.00` | — | — | — | — | **`25.50`** (`6.38x` vs StreamingLLM; `QA_MultiDoc` `10.0%` via Sub-DAG 1K vs `0.0%`) |
-
-![L4 causal ablation, reasoning, and RULER-Core](results/l4_sm89/hl2c_v22_l4_causal_reasoning_ruler.png)
-<small>Noteworthy, all of those benchmarks are measured in non-thinking mode for both looped and non-looped models.</small>
 ---
 
 ## Citation & License Notes
