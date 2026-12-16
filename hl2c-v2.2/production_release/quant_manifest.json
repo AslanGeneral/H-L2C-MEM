@@ -1,0 +1,2099 @@
+[
+  {
+    "module_name": "backbone.embed_tokens",
+    "shape": [
+      248320,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "GPU-resident embed_tokens for zero-H2D monolithic graph"
+  },
+  {
+    "module_name": "backbone.layers.0.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.0.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.0.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.0.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.0.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.0.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.0.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.0.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.0.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.0.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.1.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.1.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.1.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.1.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.1.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.1.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.1.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.1.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.1.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.1.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.2.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.2.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.2.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.2.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.2.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.2.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.2.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.2.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.2.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.2.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.3.self_attn.q_proj",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.3.self_attn.k_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.3.self_attn.v_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.3.self_attn.o_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.3.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.3.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.3.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.4.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.4.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.4.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.4.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.4.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.4.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.4.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.4.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.4.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.4.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.5.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.5.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.5.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.5.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.5.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.5.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.5.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.5.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.5.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.5.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.6.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.6.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.6.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.6.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.6.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.6.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.6.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.6.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.6.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.6.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.7.self_attn.q_proj",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.7.self_attn.k_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.7.self_attn.v_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.7.self_attn.o_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.7.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.7.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.7.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.8.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.8.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.8.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.8.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.8.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.8.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.8.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.8.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.8.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.8.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.9.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.9.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.9.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.9.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.9.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.9.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.9.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.9.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.9.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.9.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.10.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.10.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.10.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.10.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.10.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.10.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.10.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.10.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.10.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.10.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.11.self_attn.q_proj",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.11.self_attn.k_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.11.self_attn.v_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.11.self_attn.o_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.11.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.11.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.11.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.12.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.12.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.12.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.12.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.12.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.12.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.12.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.12.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.12.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.12.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.13.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.13.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.13.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.13.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.13.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.13.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.13.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.13.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.13.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.13.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.14.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.14.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.14.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.14.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.14.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.14.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.14.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.14.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.14.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.14.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.15.self_attn.q_proj",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.15.self_attn.k_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.15.self_attn.v_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.15.self_attn.o_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.15.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.15.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.15.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.16.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.16.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.16.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.16.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.16.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.16.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.16.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.16.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.16.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.16.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.17.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.17.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.17.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.17.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.17.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.17.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.17.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.17.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.17.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.17.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.18.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.18.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.18.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.18.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.18.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.18.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.18.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.18.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.18.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.18.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.19.self_attn.q_proj",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.19.self_attn.k_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.19.self_attn.v_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.19.self_attn.o_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.19.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.19.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.19.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.20.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.20.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.20.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.20.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.20.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.20.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.20.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.20.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.20.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.20.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.21.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.21.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.21.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.21.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.21.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.21.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.21.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.21.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.21.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.21.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.22.linear_attn.in_proj_q",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.22.linear_attn.in_proj_kv",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.22.linear_attn.in_proj_z",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.22.linear_attn.in_proj_a",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.22.linear_attn.in_proj_b",
+    "shape": [
+      16,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "BUG-04: N<64 SSM control branch incompatible with W4 tiles"
+  },
+  {
+    "module_name": "backbone.layers.22.linear_attn.conv1d",
+    "shape": [
+      6144,
+      1,
+      4
+    ],
+    "precision": "FP32_locked",
+    "reason": "Width-4 depthwise conv1d stays FP32"
+  },
+  {
+    "module_name": "backbone.layers.22.linear_attn.out_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.22.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.22.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.22.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.23.self_attn.q_proj",
+    "shape": [
+      4096,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.23.self_attn.k_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.23.self_attn.v_proj",
+    "shape": [
+      512,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.23.self_attn.o_proj",
+    "shape": [
+      2048,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.23.mlp.gate_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.23.mlp.up_proj",
+    "shape": [
+      6144,
+      2048
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.layers.23.mlp.down_proj",
+    "shape": [
+      2048,
+      6144
+    ],
+    "precision": "W4_group128",
+    "reason": "Aligned backbone projection (offline-split Q/KV)"
+  },
+  {
+    "module_name": "backbone.lm_head",
+    "shape": [
+      248320,
+      2048
+    ],
+    "precision": "INT8_untied",
+    "reason": "Day-1 delta-PPL verified untied lm_head"
+  },
+  {
+    "module_name": "cross_attn_dag.w_q",
+    "shape": [
+      1024,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "Adapter weights stay FP16/BF16"
+  },
+  {
+    "module_name": "cross_attn_dag.w_k",
+    "shape": [
+      512,
+      768
+    ],
+    "precision": "FP16_locked",
+    "reason": "Adapter weights stay FP16/BF16"
+  },
+  {
+    "module_name": "cross_attn_dag.w_v",
+    "shape": [
+      512,
+      768
+    ],
+    "precision": "FP16_locked",
+    "reason": "Adapter weights stay FP16/BF16"
+  },
+  {
+    "module_name": "cross_attn_dag.w_o",
+    "shape": [
+      2048,
+      1024
+    ],
+    "precision": "FP16_locked",
+    "reason": "Adapter weights stay FP16/BF16"
+  },
+  {
+    "module_name": "cross_attn_dag.gate_proj",
+    "shape": [
+      1,
+      4096
+    ],
+    "precision": "FP16_locked",
+    "reason": "Adapter weights stay FP16/BF16"
+  },
+  {
+    "module_name": "compressor.w_comp_static",
+    "shape": [
+      768,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "Adapter weights stay FP16/BF16"
+  },
+  {
+    "module_name": "compressor.w_comp_sess",
+    "shape": [
+      768,
+      2048
+    ],
+    "precision": "FP16_locked",
+    "reason": "Adapter weights stay FP16/BF16"
+  }
+]
