@@ -1,15 +1,13 @@
 # H-L2C-MEM
 
 **O(1) Tiered GPU–DRAM KV-Cache & Hierarchical Sub-DAG Selective Rematerialization for 3:1 Hybrid LLMs**
-
-[![Language](https://img.shields.io/badge/Language-English%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E-1e3a8a)](README.ja.md)
 [![Backbone](https://img.shields.io/badge/Backbone-Qwen%2FQwen3.5--2B-0f766e)](ARCHITECTURE.md)
 [![Adapter](https://img.shields.io/badge/Adapter-12.54M%20Params%20(0.67%25)-2563eb)](ARCHITECTURE.md)
 [![Tests](https://img.shields.io/badge/CPU%20Tests-4%2F4%20Suites%20PASS-16a34a)](tests/run_all_tests.py)
 [![RFC Monograph](https://img.shields.io/badge/RFC%20Spec-15%20Pages%20%7C%2037%20Refs-d97706)](docs/HL2C_v22_RFC_Specification.pdf)
 [![Target Venue](https://img.shields.io/badge/Target-IEEE%20CAL%20(4--Page)-7c3aed)](docs/HL2C_v22_RFC_Specification.pdf)
 
-[English (`README.md`)](README.md) | [日本語版 (`README.ja.md`)](README.ja.md) | [Architecture Specification (`ARCHITECTURE.md`)](ARCHITECTURE.md)
+[(`README.md`)](README.md) | [Architecture Specification (`ARCHITECTURE.md`)](ARCHITECTURE.md)
 
 ---
 
