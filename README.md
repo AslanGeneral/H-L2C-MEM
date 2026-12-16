@@ -39,15 +39,6 @@ This runs all **6 CPU verification suites** (KIVI INT8/INT4, Sub-DAG invariants,
 # H-L2C v2.2 (R=2, FastContiguousKIVI INT8, O(1) T_keep=1024, chunk_size=128 for 15-16 GB GPUs)
 python3 examples/attach_adapter_to_qwen35.py \
   --mode hl2c_r2 --t-keep 1024 --kv-bits 8 --deltanet-dtype fp32 --chunk-size 128
-
-# Bit-exact Stock Qwen3.5-2B kill-switch (R=1)
-python3 examples/attach_adapter_to_qwen35.py --mode stock_r1
-
-# External Hybrid 3:1 KV baselines on the exact same loaded model
-python3 examples/attach_adapter_to_qwen35.py --mode snapkv  --t-keep 1024
-python3 examples/attach_adapter_to_qwen35.py --mode h2o     --t-keep 1024
-python3 examples/attach_adapter_to_qwen35.py --mode quest   --t-keep 1024
-python3 examples/attach_adapter_to_qwen35.py --mode arkvale --t-keep 1024
 ```
 
 ---
