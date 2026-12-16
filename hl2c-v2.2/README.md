@@ -9,11 +9,11 @@
 [![RFC Monograph](https://img.shields.io/badge/RFC%20Spec-15%20Pages%20%7C%2037%20Refs-d97706)](docs/HL2C_v22_RFC_Specification.pdf)
 [![Target Venue](https://img.shields.io/badge/Target-IEEE%20CAL%20(4--Page)-7c3aed)](docs/HL2C_v22_RFC_Specification.pdf)
 
-[English (`README.md`)](README.md) | [日本語版 (`README.ja.md`)](README.ja.md) | [Architecture Specification (`ARCHITECTURE.md`)](ARCHITECTURE.md) | [Formal RFC PDF (`15 pp., 37 refs`)](docs/HL2C_v22_RFC_Specification.pdf)
+[English (`README.md`)](README.md) | [日本語版 (`README.ja.md`)](README.ja.md) | [Architecture Specification (`ARCHITECTURE.md`)](ARCHITECTURE.md)
 
 ---
 
-[Overview](#1-overview) · [Key Findings](#2-key-empirical-findings) · [Pipeline / システム構成](#3-system-pipeline) · [Quickstart](#4-quickstart--reproducibility) · [Repository](#5-repository-structure) · [Pending Ablations](#6-known-limitations--pending-ablations) · [FAQ](#7-faq) · [AI Disclosure & Citation](#8-ai-assistance-disclosure--citation)
+[Overview](#1-overview) · [Key Findings](#2-key-empirical-findings) · [Pipeline](#3-system-pipeline) · [Quickstart](#4-quickstart--reproducibility) · [Repository](#5-repository-structure) · [Pending Ablations](#6-known-limitations--pending-ablations) · [FAQ](#7-faq) · [AI Disclosure & Citation](#8-ai-assistance-disclosure--citation)
 
 ---
 
