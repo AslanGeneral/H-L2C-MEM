@@ -1,4 +1,4 @@
-# H-L2C v2.2 (`H-L2C-Mem`)
+# H-L2C-MEM
 
 **O(1) Tiered GPU–DRAM KV-Cache & Hierarchical Sub-DAG Selective Rematerialization for 3:1 Hybrid LLMs**
 
@@ -13,7 +13,7 @@
 
 ---
 
-[Overview](#1-overview--概要) · [Key Findings](#2-key-empirical-findings--主要な実験成果) · [Pipeline / システム構成](#3-system-pipeline--システム処理パイプライン) · [Quickstart](#4-quickstart--reproducibility--クイックスタートと再現手順) · [Repository](#5-repository-structure--リポジトリ構成) · [Pending Ablations](#6-known-limitations--pending-ablations--既知の制約と未検証項目) · [FAQ](#7-faq--よくある質問) · [AI Disclosure & Citation](#8-ai-assistance-disclosure--citation--ai支援に関する開示と引用)
+[Overview](#1-overview) · [Key Findings](#2-key-empirical-findings) · [Pipeline / システム構成](#3-system-pipeline) · [Quickstart](#4-quickstart--reproducibility) · [Repository](#5-repository-structure) · [Pending Ablations](#6-known-limitations--pending-ablations) · [FAQ](#7-faq) · [AI Disclosure & Citation](#8-ai-assistance-disclosure--citation)
 
 ---
 
@@ -22,7 +22,7 @@
 
 ---
 
-## 1. Overview / 概要
+## 1. Overview
 
 ### English Overview
 
@@ -38,7 +38,7 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 - **Selective Full-24-Layer Rematerialization**: Re-materializes only the selected `K <= 6` pages (`~700–800` tokens, strictly `<= T_keep`) through all 18 Gated DeltaNet and 6 Full-Attention layers.
 ---
 
-## 2. Key Empirical Findings / 主要な実験成果
+## 2. Key Empirical Findings
 
 > [!NOTE]
 > Complete metric provenance and raw JSON logs are stored in [`artifacts/v22_gpu0_kv_results.json`](artifacts/v22_gpu0_kv_results.json) and [`artifacts/v22_gpu1_subdag_results.json`](artifacts/v22_gpu1_subdag_results.json).
@@ -60,7 +60,7 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 | **`H-L2C v2.2 Smooth-64 KIVI-INT8`** | **`7.32` / `25.53 MiB`** (`15.05x` vs `32K`) | **`27.00` / `45.21 MiB`** | **`8.9413`** | **`-0.05%` (Zero Drift)** |
 | **`H-L2C v2.2 Smooth-64 KIVI-INT4`** | **`4.88` / `14.09 MiB`** (`27.27x` vs `32K`) | **`24.57` / `33.78 MiB`** | **`8.9992`** | **`+0.60%`** |
 
-### 2.3. Multi-Hop Factual QA Recovery (`MuSiQue Dev`, `T_keep = 1024`) / マルチホップ事実 QA 回復
+### 2.3. Multi-Hop Factual QA Recovery (`MuSiQue Dev`, `T_keep = 1024`)
 
 | Variant / 手法 | `n` | EM (%) | Token F1 (%) | Any-Support (%) | All-Hops (%) | Routing Latency |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -74,7 +74,7 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 
 ---
 
-## 3. System Pipeline / システム処理パイプライン
+## 3. System Pipeline
 
 ```mermaid
 flowchart TB
@@ -142,9 +142,8 @@ python3 /kaggle/working/hl2c/hl2c-v2.2/kaggle/kaggle_t4_cal_suite.py \
 
 ```text
 hl2c-v2.2/
-├── README.md                           # Bilingual EN / JA Repository Overview (This File)
-├── README.ja.md                        # Dedicated Japanese Academic Lab README (日本語版)
-├── ARCHITECTURE.md                     # Bilingual EN / JA System Architecture & Ontology Specification
+├── README.md                           # EN Repository Overview (This File)
+├── ARCHITECTURE.md                     # EN System Architecture & Ontology Specification
 ├── hl2c_v22/
 │   ├── kv_cache_v22.py                 # KIVI INT8/INT4, Smooth page_size=64, Pre-RoPE Offload, Fair SDPA
 │   ├── kv_cache_v22_fast.py            # Vectorized Contiguous 5D KIVI + DeltaNet BF16/FP16 & Freeze Hook
@@ -165,21 +164,13 @@ hl2c-v2.2/
 
 ---
 
-## 6. Known Limitations & Pending Ablations / 既知の制約と未検証項目
+## 6. Known Limitations
 
-| # | Pending Gate / 未検証ゲート | Scientific Rationale / 検証が必要な理由 | Target Script / 実行スクリプト |
+| # | Pending Gate | Scientific Rationale | Target Script |
 | :---: | --- | --- | --- |
 | **1** | **GSM8K (`n=40`) & MATH-500 (`n=30`) under KIVI & DeltaNet-Half** | Concurrent study `arXiv:2611.38968` reports GSM8K degradation (`0.600 -> 0.345`) under naive 8-bit integer state quantization. Must verify BF16/FP16 state + KIVI INT8/INT4 preserves math accuracy. | `kaggle_t4_cal_suite.py` (Block 1) |
 | **2** | **Matched Same-Pages Causal Hybrid `3:1` Ablation (`n=60`)** | Current Pre-RoPE (`n=30`, `16.67%` EM) vs. Rematerialization (`n=60`, `28.33%` EM) differs in sample count and page-selection path. Controlled `freeze_deltanet_state=True` vs. `False` on identical pages isolates the 75% DeltaNet effect causally. | `kaggle_t4_cal_suite.py` (Block 2) |
 | **3** | **Single-Batch (`B=1, 4K`) Contiguous KIVI & PCIe DMA Profiling** | Reference prototype `KIVIHybridKVCache` used a Python block loop (`144.3 ms/tok` at `B=1`). Must measure GPU speedup of `FastContiguousKIVICache` and real pinned-memory H2D DMA latency. | `kaggle_t4_cal_suite.py` (Block 3) |
-
----
-
-## 7. FAQ
-
-- **Q1. Why did the early H100 `32K` prefill look `7.60x` faster, and was it corrected? / 初期 H100 測定で 32K prefill が 7.60 倍速く見えた原因は？**
-  **A:** Forensic auditing revealed an unguarded Hopper `CUDNN_ATTENTION` dense-mask cliff above `kv_len = 4096` (`12.29x` slowdown per `1K` tokens). After patching `apply_fair_sdpa_and_prerope_patch` (and measuring on L4 without the cliff), Stock `32K` prefill is `5.59 s` vs. H-L2C `R=2` `7.50 s` (`1.34x` faster for Stock at `B=1`). All H-L2C-MEM claims strictly exclude that artifact and rely on real multi-batch `B=32` throughput (`3.76x–4.59x`
----
 
 ## 8. AI-Assistance Disclosure & Citation
 
