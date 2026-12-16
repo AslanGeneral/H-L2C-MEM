@@ -62,9 +62,7 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Stock Full-KV O(N)` (Upper Bound) | `60` | `41.67` | `42.96` | — | — | — |
 | `Sub-DAG OFF` (Evicted `1K` Collapse) | `60` | `0.00` | `6.59` | — | — | `0.0 ms` |
-| `v2.1 DocMem Pure 1-Hop` (Legacy) | `60` | `33.33` | `18.27` | `83.33` | `46.67` | `114.8 ms` |
 | **`v2.2 DocMem Pure 2-Hop` (FixedQ + EarlyExit + PLSS)** | `60` | **`28.33`** | **`34.83`** (`2.10x` v2.1) | `80.00` | `35.00` | **`193.9 ms`** |
-| `v2.1 Ext-3K Hybrid 2-Hop` (Misaligned) | `60` | `13.33` | `12.36` | `61.67` | `26.67` | `464.9 ms` |
 | **`v2.2 Ext-3K Aligned 12,065 + BBox + PLSS`** | `60` | **`21.67`** (`+8.34 pp`) | **`28.06`** (`2.27x`) | **`88.33`** (`+26.7 pp`) | **`38.33`** (`+11.7 pp`) | **`262.2 ms`** (`1.77x`) |
 | `v2.2 Direct Pre-RoPE KV Paging` (Zero Re-Prefill) | `30` | `16.67` | `24.06` | — | — | *(Direct KV Swap)* |
 
