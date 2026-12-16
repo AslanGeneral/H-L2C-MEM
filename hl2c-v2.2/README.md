@@ -154,7 +154,7 @@ hl2c-v2.2/
 │   ├── eval_v22_gpu1_subdag_qa.py      # NVIDIA L4 GPU1: DocMem v2.2, Aligned Ext-3K, Pre-RoPE Direct KV
 │   └── plot_v22_results.py             # Publication 3-Panel SVG/PNG Figure Generator
 ├── kaggle/
-│   └── kaggle_t4_cal_suite.py          # Self-Contained Kaggle T4 x2 (FP16) IEEE CAL Verification Runner
+│   └── kaggle_t4_cal_suite.py          # Self-Contained Kaggle T4 x2 (FP16)
 └── artifacts/                          # Raw JSON Measurements and Publication Figures (SVG/PNG)
 ```
 
