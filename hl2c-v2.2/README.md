@@ -4,8 +4,6 @@
 [![Backbone](https://img.shields.io/badge/Backbone-Qwen%2FQwen3.5--2B-0f766e)](ARCHITECTURE.md)
 [![Adapter](https://img.shields.io/badge/Adapter-12.54M%20Params%20(0.67%25)-2563eb)](ARCHITECTURE.md)
 [![Tests](https://img.shields.io/badge/CPU%20Tests-4%2F4%20Suites%20PASS-16a34a)](tests/run_all_tests.py)
-[![RFC Monograph](https://img.shields.io/badge/RFC%20Spec-15%20Pages%20%7C%2037%20Refs-d97706)](docs/HL2C_v22_RFC_Specification.pdf)
-[![Target Venue](https://img.shields.io/badge/Target-IEEE%20CAL%20(4--Page)-7c3aed)](docs/HL2C_v22_RFC_Specification.pdf)
 
 [(`README.md`)](README.md) | [Architecture Specification (`ARCHITECTURE.md`)](ARCHITECTURE.md)
 
