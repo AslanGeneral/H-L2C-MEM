@@ -1,14 +1,10 @@
 # H-L2C (`H-L2C-Mem` v2.2) — System Architecture & Ontology Specification
 
-[![Language](https://img.shields.io/badge/Format-Bilingual%20EN%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E-1e3a8a)](README.ja.md)
-[![RFC Monograph](https://img.shields.io/badge/RFC%20PDF-15%20Pages%20%7C%2037%20Refs-d97706)](docs/HL2C_v22_RFC_Specification.pdf)
-[![Scope](https://img.shields.io/badge/Scope-H--L2C%20v2.0.4%20%E2%86%92%20v2.2-0f766e)](README.md)
-
 [Overview (`README.md`)](README.md) | **Architecture (`ARCHITECTURE.md`)**
 
 ---
 
-[1. Architectural Problem](#1-architectural-problem--design-goals) · [2. System Topology](#2-system-topology--dataflow) · [3. Component Ontology](#3-component-ontology--module-map) · [4. Mathematical Formulations / 数式定式化](#4-key-mathematical-formulations) · [5. Empirical Summary](#5-verified-hardware-performance-summary) · [6. Provenance](#6-provenance--anti-citation-chunking-attribution) · [7. Pending Ablations](#7-pending-ablations--verification-commands)
+[1. Architectural Problem](#1-architectural-problem--design-goals) · [2. System Topology](#2-system-topology--dataflow) · [3. Component Ontology](#3-component-ontology--module-map) · [4. Mathematical Formulations](#4-key-mathematical-formulations) · [5. Empirical Summary](#5-verified-hardware-performance-summary) · [6. Provenance](#6-provenance--anti-citation-chunking-attribution) · [7. Pending Ablations](#7-pending-ablations--verification-commands)
 
 ---
 
