@@ -32,7 +32,7 @@ pip install -r requirements.txt
 python3 hl2c-v2.2/tests/run_all_tests.py
 python3 examples/attach_adapter_to_qwen35.py --tiny-cpu
 ```
-This runs all **6 CPU verification suites** (KIVI INT8/INT4, Sub-DAG invariants, forensic BBox admissibility on 3,017 real parents, Turing `sm_75` WY DeltaNet + SDPA fallback, drop-in `SnapKV / H2O / Quest / ArkVale` parity tests, and end-to-end tiny-model adapter attachment).
+This runs all **6 CPU verification suites** (KIVI INT8/INT4, Sub-DAG invariants, forensic BBox admissibility on 3,017 real parents, Turing `sm_75` WY DeltaNet + SDPA fallback).
 
 ### 3. Attach the trained H-L2C adapter to real `Qwen/Qwen3.5-2B` (GPU)
 ```bash
