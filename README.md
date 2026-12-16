@@ -90,4 +90,4 @@ python3 examples/attach_adapter_to_qwen35.py --mode arkvale --t-keep 1024
 
 ## Citation & License Notes
 - Base model weights (`Qwen/Qwen3.5-2B`) are subject to their upstream Apache-2.0 license on Hugging Face.
-- Full technical RFC specification and bibliography live in `hl2c-v2.2/docs/HL2C_v22_RFC_Specification.pdf` and `hl2c-v2.2/docs/references.bib`.
+- Full bibliography live in `hl2c-v2.2/docs/references.bib`.
