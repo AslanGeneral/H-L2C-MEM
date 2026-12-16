@@ -1,16 +1,4 @@
-"""Standalone Flax NNX / JAX 24-layer loader and full SubDAG-Loop model for Kaggle TPU v5e-8 ($0 primary).
-
-Implements all v2.0.4 contracts & BUG-01..BUG-09 fixes with ZERO MaxText/Tunix dependency and ZERO dummy stubs:
-- Direct safetensors loader stripping visual.* and mtp.*, offline-splitting in_proj_qkv -> (in_proj_q, in_proj_kv)
-- Exact (1 + weight) Qwen3_5RMSNorm, raw-weight single-SiLU Qwen3_5RMSNormGated (BUG-06)
-- Full 24-layer JAX forward: Full Attention (interleaved q_proj, partial RoPE, GQA, t>=1 KV reuse),
-  Gated DeltaNet (deltanet_tpu.chunk_gdn with chunk_size=128, qk_l2norm=True, recompute_states=True,
-  output_final_state=True, 3-tap cross-chunk carry-over + stop_gradient, pure-JAX scan CPU fallback),
-  SwiGLU MLP, OrthoInj (entry_rank=128, exact Parcae lambda=softplus(Delta)*alpha, alpha_inj=0.05),
-  34-gate Pass-Gated LoRA, CrossAttn_DAG (4Q/2KV + RecurrenceGate + t>=1 gamma_edge + V_sub=0 null anchor)
-- Real Stage A and Stage B chunked 512-token loss functions + Pure DP=8 pmap gradient all-reduce
-- PyTorch-compatible adapter state_dict exporter for direct Tesla T4 / L4 serving handoff
-"""
+"""Standalone Flax NNX / JAX 24-layer loader and full SubDAG-Loop model for Kaggle TPU v5e-8 ($0 primary)."""
 
 from __future__ import annotations
 
