@@ -63,7 +63,7 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 | `Stock Full-KV O(N)` (Upper Bound) | `60` | `41.67` | `42.96` | — | — | — |
 | `Sub-DAG OFF` (Evicted `1K` Collapse) | `60` | `0.00` | `6.59` | — | — | `0.0 ms` |
 | **`H-L2C-MEM DocMem Pure 2-Hop` (FixedQ + EarlyExit + PLSS)** | `60` | **`28.33`** | **`34.83`** | `80.00` | `35.00` | **`193.9 ms`** |
-| **`H-L2C-MEM Ext-3K Aligned 12,065 + BBox + PLSS`** | `60` | **`21.67`** | **`28.06`** | **`88.33`**) | **`38.33`** | **`262.2 ms`** |
+| **`H-L2C-MEM Ext-3K Aligned 12,065 + BBox + PLSS`** | `60` | **`21.67`** | **`28.06`** | **`88.33`** | **`38.33`** | **`262.2 ms`** |
 | `H-L2C-MEM Direct Pre-RoPE KV Paging` (Zero Re-Prefill) | `30` | `16.67` | `24.06` | — | — | *(Direct KV Swap)* |
 
 ---
