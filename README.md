@@ -1,8 +1,7 @@
 
 # H-L2C-MEM — O(1) Hierarchical Loop-to-Cache & Hybrid 3:1 Memory System for Qwen3.5-2B
 
-**H-L2C-MEM
-** is a PyTorch inference, KV-cache compression, and Sub-DAG selective rematerialization system tailored for **Hybrid 3:1 (18 Gated DeltaNet + 6 Full-Attention)** language models (`Qwen/Qwen3.5-2B`).
+**H-L2C-MEM** is a PyTorch inference, KV-cache compression, and Sub-DAG selective rematerialization system tailored for **Hybrid 3:1 (18 Gated DeltaNet + 6 Full-Attention)** language models (`Qwen/Qwen3.5-2B`).
 
 This repository contains the complete, self-contained core runtime, pre-trained FP16 adapter weights (`adapter_v204_fp16.pt`, 25.1 MB), external corpus LSH index, drop-in Hybrid 3:1 implementations of **SnapKV, H2O, Quest, and ArkVale**, CPU & multi-GPU test/benchmark suites (with explicit hardware labels), Kaggle `GPU T4 x2` runners, and verified reference reports from physical **NVIDIA Tesla T4 (`sm_75`)** and **NVIDIA L4 (`sm_89`)** silicon.
 
