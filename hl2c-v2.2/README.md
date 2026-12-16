@@ -40,7 +40,7 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 > Complete metric provenance and raw JSON logs are stored in [`artifacts/v22_gpu0_kv_results.json`](artifacts/v22_gpu0_kv_results.json) and [`artifacts/v22_gpu1_subdag_results.json`](artifacts/v22_gpu1_subdag_results.json).
 ### 2.1. High-Concurrency `16K` Throughput (`B = 32`, NVIDIA L4 24 GB)
 
-| Configuration / 構成 | Full-Attn KV (`B=32`) | Peak VRAM (`B=32`) | Step Latency | Aggregate Throughput | Speedup vs. Stock |
+| Configuration | Full-Attn KV (`B=32`) | Peak VRAM (`B=32`) | Step Latency | Aggregate Throughput | Speedup vs. Stock |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Stock Full-KV (R=1)` | `6,149.2 MiB` | `15,488.4 MiB` | `335.63 ms` | `95.3 tok/s` | `1.00x` |
 | **`H-L2C v2.2 KIVI-INT8 1K (R=2)`** | **`226.9 MiB`** (`27.1x`) | `10,800.3 MiB` | `89.41 ms` | **`357.9 tok/s`** | **`3.76x`** |
@@ -48,7 +48,7 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 
 ### 2.2. Language Modeling Fidelity (`WikiText-2`, `12,288` Continuous Tokens, Evicted `1K`)
 
-| Variant / 手法 | Full-Attn KV (`1K` / `4K`) | Total GPU State (`1K` / `4K`) | WikiText-2 PPL | Drift vs. BF16 |
+| Variant | Full-Attn KV (`1K` / `4K`) | Total GPU State (`1K` / `4K`) | WikiText-2 PPL | Drift vs. BF16 |
 | --- | ---: | ---: | ---: | ---: |
 | `Stock Full-KV O(N)` (ref @ `32K`) | `384.26 MiB` (`32K`) | `403.95 MiB` (`32K`) | `10.5574` | — |
 | `Stock Evict-1K BF16 (w=512)` | `12.00` / `48.26 MiB` | `31.69` / `67.95 MiB` | `9.9059` | — |
@@ -58,7 +58,7 @@ H-L2C v2.2 resolves both constraints without retraining the backbone by combinin
 
 ### 2.3. Multi-Hop Factual QA Recovery (`MuSiQue Dev`, `T_keep = 1024`)
 
-| Variant / 手法 | `n` | EM (%) | Token F1 (%) | Any-Support (%) | All-Hops (%) | Routing Latency |
+| Variant | `n` | EM (%) | Token F1 (%) | Any-Support (%) | All-Hops (%) | Routing Latency |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Stock Full-KV O(N)` (Upper Bound) | `60` | `41.67` | `42.96` | — | — | — |
 | `Sub-DAG OFF` (Evicted `1K` Collapse) | `60` | `0.00` | `6.59` | — | — | `0.0 ms` |
