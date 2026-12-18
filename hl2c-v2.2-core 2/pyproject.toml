@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hl2c-v22"
+version = "2.2.0"
+description = "H-L2C v2.2 core O(1) KV-cache compression, Sub-DAG router, and Qwen3.5-2B adapter runtime"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.3.0",
+    "transformers>=5.0.0",
+    "safetensors>=0.4.3",
+    "huggingface_hub>=0.25.0",
+    "numpy>=1.26.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["hl2c_adapter*", "hl2c_v22*"]
